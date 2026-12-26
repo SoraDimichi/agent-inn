@@ -259,28 +259,28 @@
     var(--t-oak) 0 0/2em 30em, var(--t-oak-dark) 94em 0/2em 30em;
 }
 /* Four flowers on tiles of different sizes, so the meadow does not repeat in view. */
-body::before, .entrance::after {
-  --art: conic-gradient(from 270deg at 1em 1em, var(--weld) 90deg, #0000 0) 5em 3em/23em 38em,
-    conic-gradient(from 270deg at 1em 3em, var(--linen) 90deg, #0000 0) 5em 2em/23em 38em,
-    conic-gradient(from 270deg at 3em 1em, var(--linen) 90deg, #0000 0) 4em 3em/23em 38em,
-    conic-gradient(from 270deg at 2em 1em, var(--leaf) 90deg, #0000 0) 4em 6em/23em 38em,
-    conic-gradient(from 270deg at 1em 1em, var(--leaf) 90deg, #0000 0) 6em 7em/23em 38em,
-    conic-gradient(from 270deg at 1em 3em, var(--leaf) 90deg, #0000 0) 5em 5em/23em 38em,
-    conic-gradient(from 270deg at 1em 1em, var(--madder) 90deg, #0000 0) 15em 23em/29em 34em,
-    conic-gradient(from 270deg at 2em 1em, var(--leaf) 90deg, #0000 0) 14em 26em/29em 34em,
-    conic-gradient(from 270deg at 1em 2em, var(--leaf) 90deg, #0000 0) 15em 25em/29em 34em,
-    conic-gradient(from 270deg at 1em 3em, var(--rose) 90deg, #0000 0) 15em 22em/29em 34em,
-    conic-gradient(from 270deg at 3em 1em, var(--rose) 90deg, #0000 0) 14em 23em/29em 34em,
-    conic-gradient(from 270deg at 1em 1em, var(--weld) 90deg, #0000 0) 9em 34em/31em 46em,
-    conic-gradient(from 270deg at 1em 1em, var(--leaf) 90deg, #0000 0) 10em 37em/31em 46em,
-    conic-gradient(from 270deg at 1em 2em, var(--leaf) 90deg, #0000 0) 9em 36em/31em 46em,
-    conic-gradient(from 270deg at 1em 3em, var(--woad) 90deg, #0000 0) 9em 33em/31em 46em,
-    conic-gradient(from 270deg at 3em 1em, var(--woad) 90deg, #0000 0) 8em 34em/31em 46em,
-    conic-gradient(from 270deg at 1em 1em, var(--madder) 90deg, #0000 0) 22em 13em/27em 26em,
-    conic-gradient(from 270deg at 2em 1em, var(--leaf) 90deg, #0000 0) 21em 16em/27em 26em,
-    conic-gradient(from 270deg at 1em 2em, var(--leaf) 90deg, #0000 0) 22em 15em/27em 26em,
-    conic-gradient(from 270deg at 1em 3em, var(--weld) 90deg, #0000 0) 22em 12em/27em 26em,
-    conic-gradient(from 270deg at 3em 1em, var(--weld) 90deg, #0000 0) 21em 13em/27em 26em;
+header::before, main::before, .entrance::after {
+  --art: conic-gradient(from 270deg at 1em 1em, var(--weld) 90deg, #0000 0) 5em 3em/23em 19em,
+    conic-gradient(from 270deg at 1em 3em, var(--linen) 90deg, #0000 0) 5em 2em/23em 19em,
+    conic-gradient(from 270deg at 3em 1em, var(--linen) 90deg, #0000 0) 4em 3em/23em 19em,
+    conic-gradient(from 270deg at 2em 1em, var(--leaf) 90deg, #0000 0) 4em 6em/23em 19em,
+    conic-gradient(from 270deg at 1em 1em, var(--leaf) 90deg, #0000 0) 6em 7em/23em 19em,
+    conic-gradient(from 270deg at 1em 3em, var(--leaf) 90deg, #0000 0) 5em 5em/23em 19em,
+    conic-gradient(from 270deg at 1em 1em, var(--madder) 90deg, #0000 0) 15em 10em/29em 17em,
+    conic-gradient(from 270deg at 2em 1em, var(--leaf) 90deg, #0000 0) 14em 13em/29em 17em,
+    conic-gradient(from 270deg at 1em 2em, var(--leaf) 90deg, #0000 0) 15em 12em/29em 17em,
+    conic-gradient(from 270deg at 1em 3em, var(--rose) 90deg, #0000 0) 15em 9em/29em 17em,
+    conic-gradient(from 270deg at 3em 1em, var(--rose) 90deg, #0000 0) 14em 10em/29em 17em,
+    conic-gradient(from 270deg at 1em 1em, var(--weld) 90deg, #0000 0) 9em 15em/31em 23em,
+    conic-gradient(from 270deg at 1em 1em, var(--leaf) 90deg, #0000 0) 10em 18em/31em 23em,
+    conic-gradient(from 270deg at 1em 2em, var(--leaf) 90deg, #0000 0) 9em 17em/31em 23em,
+    conic-gradient(from 270deg at 1em 3em, var(--woad) 90deg, #0000 0) 9em 14em/31em 23em,
+    conic-gradient(from 270deg at 3em 1em, var(--woad) 90deg, #0000 0) 8em 15em/31em 23em,
+    conic-gradient(from 270deg at 1em 1em, var(--madder) 90deg, #0000 0) 22em 6em/27em 13em,
+    conic-gradient(from 270deg at 2em 1em, var(--leaf) 90deg, #0000 0) 21em 9em/27em 13em,
+    conic-gradient(from 270deg at 1em 2em, var(--leaf) 90deg, #0000 0) 22em 8em/27em 13em,
+    conic-gradient(from 270deg at 1em 3em, var(--weld) 90deg, #0000 0) 22em 5em/27em 13em,
+    conic-gradient(from 270deg at 3em 1em, var(--weld) 90deg, #0000 0) 21em 6em/27em 13em;
 }
 /* "Four Bars Late" with all four lutes in: 24 eighths across, one row for each note of the scale. */
 .band::before {

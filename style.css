@@ -62,13 +62,16 @@ body:has(:target) .door { animation: open .6s steps(6); }
 .lantern::before { content: ""; position: absolute; z-index: -1; inset: -14em; background: radial-gradient(#f0a0405c, #0000 70%); animation: flicker 2.4s steps(3) infinite; }
 .sign { right: -18em; top: 11em; width: 13em; height: 9em; }
 
-/* The meadow is frozen: it stays where it is, and the whole inn slides over it. The middle stays clear for the text. */
-body::before {
-  content: ""; position: fixed; inset: 0; z-index: -1; opacity: .5; font-size: var(--u); background: var(--art);
-  mask: linear-gradient(90deg, #000 calc(50% - 65 * var(--u)), #0000 calc(50% - 59 * var(--u)) calc(50% + 59 * var(--u)), #000 calc(50% + 65 * var(--u)));
+/* Flowers grow where no text stands. */
+header::before, main::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5; font-size: var(--u); background: var(--art);
+  --in: max(43 * var(--u), 21rem); --out: calc(var(--in) + 6 * var(--u));
+  --sides: linear-gradient(90deg, #000 calc(50% - var(--out)), #0000 calc(50% - var(--in)) calc(50% + var(--in)), #000 calc(50% + var(--out)));
+  mask: var(--sides);
 }
-@media (max-width: 979px) { body::before { content: none; } }
-header, main { position: relative; overflow: clip; }
+header::before { mask: var(--sides), linear-gradient(#0000, #000 4rem) 0 100% / 100% calc(var(--names) + 16 * var(--u) + 9.5rem) no-repeat; }
+main::before { --in: max(59 * var(--u), 21rem); }
+header, main { position: relative; overflow-x: clip; }
 
 /* The room */
 header, footer::before { border-top: calc(2 * var(--c)) solid; border-image: repeating-linear-gradient(90deg, var(--madder) 0 calc(4 * var(--c)), var(--weld) 0 calc(5 * var(--c)), var(--woad) 0 calc(9 * var(--c)), var(--weld) 0 calc(10 * var(--c))) 1; }
