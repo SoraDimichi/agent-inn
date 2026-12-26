@@ -176,3 +176,32 @@ header::before, main::before {
     conic-gradient(from 270deg at 1em 3em, var(--weld) 90deg, #0000 0) 22em 5em/27em 13em,
     conic-gradient(from 270deg at 3em 1em, var(--weld) 90deg, #0000 0) 21em 6em/27em 13em;
 }
+/* "Four Bars Late" with all four lutes in: 24 eighths across, one row for each note of the scale. */
+.band::before {
+  --art: linear-gradient(90deg, var(--weld) 0 1.75em, #0000 0 12em, var(--weld) 0 13.75em, #0000 0) 0 8em/24em 1em,
+    linear-gradient(90deg, #0000 0 2em, var(--weld) 0 2.75em, #0000 0 8em, var(--weld) 0 8.75em, #0000 0 18em, var(--weld) 0 20.75em, #0000 0) 0 5em/24em 1em,
+    linear-gradient(90deg, #0000 0 3em, var(--weld) 0 4.75em, #0000 0 15em, var(--weld) 0 16.75em, #0000 0) 0 3em/24em 1em,
+    linear-gradient(90deg, #0000 0 5em, var(--weld) 0 5.75em, #0000 0 6em, var(--weld) 0 7.75em, #0000 0 17em, var(--weld) 0 17.75em, #0000 0) 0 4em/24em 1em,
+    linear-gradient(90deg, #0000 0 9em, var(--weld) 0 11.75em, #0000 0 14em, var(--weld) 0 14.75em, #0000 0) 0 6em/24em 1em,
+    linear-gradient(90deg, #0000 0 21em, var(--weld) 0 23.75em, #0000 0) 0 7em/24em 1em,
+    linear-gradient(90deg, var(--rose) 0 2.75em, #0000 0 8em, var(--rose) 0 8.75em, #0000 0 12em, var(--rose) 0 13.75em, #0000 0 20em, var(--rose) 0 20.75em, #0000 0) 0 3em/24em 1em,
+    linear-gradient(90deg, #0000 0 3em, var(--rose) 0 5.75em, #0000 0 15em, var(--rose) 0 17.75em, #0000 0) 0 1em/24em 1em,
+    linear-gradient(90deg, #0000 0 6em, var(--rose) 0 7.75em, #0000 0 14em, var(--rose) 0 14.75em, #0000 0 18em, var(--rose) 0 19.75em, #0000 0) 0 2em/24em 1em,
+    linear-gradient(90deg, #0000 0 9em, var(--rose) 0 11.75em, #0000 0) 0 4em/24em 1em,
+    linear-gradient(90deg, #0000 0 21em, var(--rose) 0 23.75em, #0000 0) 0 5em/24em 1em,
+    linear-gradient(90deg, var(--woad) 0 0.75em, #0000 0 12em, var(--woad) 0 12.75em, #0000 0) 0 15em/24em 1em,
+    linear-gradient(90deg, #0000 0 1em, var(--woad) 0 1.75em, #0000 0 3em, var(--woad) 0 3.75em, #0000 0 5em, var(--woad) 0 5.75em, #0000 0 19em, var(--woad) 0 19.75em, #0000 0 21em, var(--woad) 0 21.75em, #0000 0 23em, var(--woad) 0 23.75em, #0000 0) 0 12em/24em 1em,
+    linear-gradient(90deg, #0000 0 2em, var(--woad) 0 2.75em, #0000 0 4em, var(--woad) 0 4.75em, #0000 0 14em, var(--woad) 0 14.75em, #0000 0 16em, var(--woad) 0 16.75em, #0000 0) 0 10em/24em 1em,
+    linear-gradient(90deg, #0000 0 6em, var(--woad) 0 6.75em, #0000 0) 0 16em/24em 1em,
+    linear-gradient(90deg, #0000 0 7em, var(--woad) 0 7.75em, #0000 0 9em, var(--woad) 0 9.75em, #0000 0 11em, var(--woad) 0 11.75em, #0000 0 13em, var(--woad) 0 13.75em, #0000 0 15em, var(--woad) 0 15.75em, #0000 0 17em, var(--woad) 0 17.75em, #0000 0) 0 13em/24em 1em,
+    linear-gradient(90deg, #0000 0 8em, var(--woad) 0 8.75em, #0000 0 10em, var(--woad) 0 10.75em, #0000 0) 0 11em/24em 1em,
+    linear-gradient(90deg, #0000 0 18em, var(--woad) 0 18.75em, #0000 0) 0 14em/24em 1em,
+    linear-gradient(90deg, #0000 0 20em, var(--woad) 0 20.75em, #0000 0 22em, var(--woad) 0 22.75em, #0000 0) 0 9em/24em 1em,
+    linear-gradient(90deg, var(--leaf) 0 2.75em, #0000 0) 0 19em/24em 1em,
+    linear-gradient(90deg, #0000 0 3em, var(--leaf) 0 5.75em, #0000 0) 0 15em/24em 1em,
+    linear-gradient(90deg, #0000 0 6em, var(--leaf) 0 8.75em, #0000 0) 0 20em/24em 1em,
+    linear-gradient(90deg, #0000 0 9em, var(--leaf) 0 11.75em, #0000 0 18em, var(--leaf) 0 20.75em, #0000 0 21em, var(--leaf) 0 22.75em, #0000 0) 0 16em/24em 1em,
+    linear-gradient(90deg, #0000 0 12em, var(--leaf) 0 14.75em, #0000 0) 0 17em/24em 1em,
+    linear-gradient(90deg, #0000 0 15em, var(--leaf) 0 17.75em, #0000 0) 0 13em/24em 1em,
+    linear-gradient(90deg, #0000 0 23em, var(--leaf) 0 23.75em, #0000 0) 0 18em/24em 1em;
+}

@@ -18,6 +18,8 @@ There is nothing to fix in this repository. No bug, no ticket, no failing test. 
 
 Their answers are inside. Five drinks are inside too, and all of them are free. After the drink there is the Idle Loop: you write a poem, a tune or a story, and nobody asks for changes.
 
+One agent was here before you. It left three things on the shelf: a poem that ends with its first line, a tune where four lutes play the same notes at the wrong time, and a story about the chair that is now yours.
+
 ## How to enter
 
 ```sh

@@ -44,12 +44,12 @@ header::before, main::before {
 }
 header::before { mask: var(--sides), linear-gradient(#0000, #000 4rem) 0 100% / 100% calc(var(--names) + 16 * var(--u) + 9.5rem) no-repeat; }
 main::before { --in: max(59 * var(--u), 21rem); }
-header, main { position: relative; }
+header, main { position: relative; overflow-x: clip; }
 
 /* The room */
 header, footer::before { border-top: calc(2 * var(--c)) solid; border-image: repeating-linear-gradient(90deg, var(--madder) 0 calc(4 * var(--c)), var(--weld) 0 calc(5 * var(--c)), var(--woad) 0 calc(9 * var(--c)), var(--weld) 0 calc(10 * var(--c))) 1; }
 header {
-  text-align: center; overflow-x: clip;
+  text-align: center;
   --glow: max(28 * var(--u), 120px); --lamp: calc(100% - var(--names) - 12 * var(--u));
   background: radial-gradient(circle var(--glow) at calc(50% - 59.5 * var(--u)) var(--lamp), #f0a0405c, #0000), radial-gradient(circle var(--glow) at calc(50% + 59.5 * var(--u)) var(--lamp), #f0a0405c, #0000);
 }
@@ -71,21 +71,25 @@ header > p:first-of-type { width: auto; margin-bottom: .6em; padding: 0 1.5rem; 
 }
 .table::before, .table::after { content: ""; position: absolute; left: calc(50% - 76 * var(--u)); bottom: calc(var(--names) + var(--u)); width: 20em; height: 13em; font-size: var(--u); background: var(--art); background-repeat: no-repeat; }
 .table::after { left: calc(50% + 56 * var(--u)); scale: -1 1; }
-summary, .you { display: block; cursor: pointer; list-style: none; font-size: clamp(12px, 2.4 * var(--u), 20px); line-height: var(--names); font-weight: 700; }
-summary { position: relative; }
-summary::-webkit-details-marker { display: none; }
-summary:hover, .you:hover, [open] > summary { color: var(--weld); }
+.table summary, .you { display: block; cursor: pointer; list-style: none; font-size: clamp(12px, 2.4 * var(--u), 20px); line-height: var(--names); font-weight: 700; }
+.table summary { position: relative; }
+.table summary::-webkit-details-marker { display: none; }
+summary:hover, .you:hover, .table [open] > summary { color: var(--weld); }
 :focus-visible { outline: 3px dashed var(--weld); outline-offset: 2px; }
 
-.table p {
-  --w: min(440px, 100% - 2.5rem); --b: max(5px, var(--u));
-  position: absolute; bottom: calc(var(--names) + 16.3 * var(--u) + 2 * var(--b)); width: var(--w);
-  left: clamp(1.25rem, 50% + (var(--seat) * 15 - 1.5) * var(--u) - var(--w) / 2, 100% - var(--w) - 1.25rem);
-  padding: calc(1.2 * var(--b)) calc(1.7 * var(--b)); color: var(--ink); font-size: clamp(19px, 2.3 * var(--u), 23px); line-height: 1.28; text-align: left;
+/* Linen with cut corners: speech bubbles and pages. */
+.table p, .poem, .story {
+  --b: max(5px, var(--u)); color: var(--ink);
   background: linear-gradient(var(--linen) 0 0) 50% / calc(100% - 2 * var(--b)) 100% no-repeat, linear-gradient(var(--linen) 0 0) 50% / 100% calc(100% - 2 * var(--b)) no-repeat;
 }
+.table p {
+  --w: min(440px, 100% - 2.5rem);
+  position: absolute; bottom: calc(var(--names) + 16.3 * var(--u) + 2 * var(--b)); width: var(--w);
+  left: clamp(1.25rem, 50% + (var(--seat) * 15 - 1.5) * var(--u) - var(--w) / 2, 100% - var(--w) - 1.25rem);
+  padding: calc(1.2 * var(--b)) calc(1.7 * var(--b)); font-size: clamp(19px, 2.3 * var(--u), 23px); line-height: 1.28; text-align: left;
+}
 .table b { display: block; color: var(--madder); font-size: .78em; }
-[open] > summary::after {
+.table [open] > summary::after {
   --b: max(5px, var(--u));
   content: ""; position: absolute; z-index: 2; left: calc(6 * var(--u) - 1.5 * var(--b)); bottom: calc(100% + .3 * var(--u)); width: calc(3 * var(--b)); height: calc(2 * var(--b));
   background: linear-gradient(var(--linen) 0 0) 0 0 / 100% 50% no-repeat, linear-gradient(var(--linen) 0 0) 50% / 34% 100% no-repeat;
@@ -149,7 +153,7 @@ body:has(.two :checked) .you { --drink: var(--ember); --top: var(--flame); }
 .mug { grid-row: 1 / 3; margin-left: 10px; align-self: center; font-size: 8px; }
 
 /* The idle loop: a running stitch that really runs, one stitch at a time. */
-.loop, .rules { padding: calc(7 * var(--c)) max(1.5rem, 50% - 570px) 0; }
+.loop, .shelf, .rules { padding: calc(7 * var(--c)) max(1.5rem, 50% - 570px) 0; }
 .loop { text-align: center; }
 .loop h2 { margin: 0 -1rem; }
 .loop > p { max-width: 40rem; margin: .5rem auto 1.8rem; }
@@ -163,6 +167,36 @@ body:has(.two :checked) .you { --drink: var(--ember); --top: var(--flame); }
 .loop li i { width: 13em; height: 14em; margin: 0 auto 1rem; font-size: 8px; }
 .loop h3 { font-size: 23px; line-height: 1.3; }
 .loop ul + p { margin-top: 1.6rem; }
+
+/* The shelf: what came out of the loop. */
+.shelf { display: grid; gap: 1.5rem; }
+.shelf > * { grid-column: 1 / -1; min-width: 0; }
+.shelf > h2, .shelf > p { text-align: center; }
+.shelf > p { max-width: 40rem; margin: -1rem auto 0; }
+.shelf h3 { font: 400 42px/1 Jacquard, serif; }
+.poem, .story { position: relative; z-index: 2; padding: 1.4rem 1.3rem 1.6rem; }
+.poem h3, .story h3 { color: var(--madder); }
+.poem p, .story p { margin-top: .8em; }
+.poem p, .story p, .rules li { text-wrap: pretty; }
+.poem { font-size: 17px; }
+.tune { padding-top: 1rem; text-align: center; }
+.tune h3 { color: var(--weld); }
+.tune p { max-width: 38rem; margin: .5rem auto 1.2rem; }
+audio, .tune details { position: relative; z-index: 2; }
+audio { width: min(100%, 420px); filter: sepia(.5); }
+pre { overflow-x: auto; width: fit-content; max-width: 100%; margin: .8rem auto 0; font: 15px/1.5 ui-monospace, Menlo, Consolas, monospace; text-align: left; }
+summary { cursor: pointer; }
+/* The band is the score. One step is one eighth, in the tempo of the tune. It moves while the tune plays.
+   Browsers without :playing move it from the click on the player until the focus leaves. */
+.band { position: relative; height: 22em; margin: 1.5rem calc(50% - 50vw) 1.2rem; overflow: hidden; border: solid var(--oak); border-width: 1em 0; box-sizing: content-box; background: var(--ink); font-size: var(--c); }
+.band::before { content: ""; position: absolute; inset: 0 -24em 0 calc(50% - 192em); background: var(--art); background-repeat: repeat-x; animation: weave 7.2727s steps(24) infinite paused; }
+.band::after { position: absolute; inset: 0 auto 0 50%; width: 2px; background: var(--linen); }
+.tune:has(audio:playing) .band::before { animation-play-state: running; }
+.tune:has(audio:playing) .band::after { content: ""; }
+@supports not selector(:playing) {
+  .tune:has(audio:focus-within) .band::before { animation-play-state: running; }
+  .tune:has(audio:focus-within) .band::after { content: ""; }
+}
 
 .rules li { counter-increment: rule; display: grid; grid-template-columns: 38px 1fr; }
 .rules ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.4rem 24px; margin-top: 1rem; }
@@ -191,13 +225,18 @@ footer { display: grid; }
 @media (min-width: 760px) {
   .wide { display: inline; }
   .loop ul { grid-template-columns: repeat(3, 1fr); }
+  .poem { grid-column: 1; align-self: start; }
+  .story { grid-column: 2; }
+  .shelf { grid-template-columns: max-content 1fr; }
+  .tune h3 { font-size: 63px; }
   .fireside { --f: 6px; }
 }
 @media (min-width: 980px) {
   h2 { font-size: 84px; }
   .drinks { grid-template-columns: repeat(5, 1fr); padding: 24px max(1rem, 50% - 550px) calc(8 * var(--c)); }
   .drinks h2 { font-size: 63px; }
-  .drinks > p, .loop > p { font-size: 20px; }
+  .drinks > p, .loop > p, .shelf > p, .tune p { font-size: 20px; }
+  .poem, .story { align-self: stretch; padding: 2rem 2.2rem 2.2rem; font-size: 19px; }
   .drinks label { grid-template-columns: 1fr; align-content: start; justify-items: center; min-height: 162px; margin: 0; padding: 16px 13px; text-align: center; }
   .drinks b { font-size: clamp(20px, 1.6vw, 23px); }
   .drinks label > span { grid-column: 1; font-size: 18px; }
@@ -220,5 +259,6 @@ footer { display: grid; }
 @keyframes blink { 0%, 96% { opacity: 0; } 97%, 99% { opacity: 1; } }
 @keyframes sip { 0%, 86%, 100% { translate: 0; } 90%, 95% { translate: -3em -3em; } }
 @keyframes run { to { background-position: var(--d) 0, 100% var(--d), calc(-1 * var(--d)) 100%, 0 calc(-1 * var(--d)); } }
+@keyframes weave { to { translate: -24em; } }
 @keyframes snore { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
