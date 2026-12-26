@@ -19,14 +19,14 @@
 * { box-sizing: border-box; margin: 0; }
 html { background: var(--ink); -webkit-text-size-adjust: 100%; }
 body { position: relative; isolation: isolate; background: var(--ground); color: var(--linen); font: 1.125rem/1.4 Caladea, Cambria, Georgia, serif; }
-h1, h2 { font-family: Jacquard, serif; font-weight: 400; line-height: 1; }
+h1, h2, .door b { font-family: Jacquard, serif; font-weight: 400; line-height: 1; }
 h2 { font-size: min(63px, 16.2vw); color: var(--weld); }
 main p, main span { text-wrap: balance; }
 i { display: block; }
 ol, ul { padding: 0; list-style: none; }
 
 /* Cross-stitch texture: over the art and the big lettering, under the text. */
-body::after {
+body::after, .door::after {
   content: ""; position: absolute; inset: 0 0 calc(6 * var(--c)); z-index: 1; pointer-events: none;
   background:
     radial-gradient(circle at 0 0, rgb(0 0 0 / .4) 0 12%, #0000 16%) 0 0 / var(--u) var(--u),
@@ -35,16 +35,48 @@ body::after {
 }
 p, h3, ol li, summary span, .you span, .drinks b, .drinks label span { position: relative; z-index: 2; }
 
-/* Flowers grow where no text stands. */
-header::before, main::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5; font-size: var(--u); background: var(--art);
-  --in: max(43 * var(--u), 21rem); --out: calc(var(--in) + 6 * var(--u));
+/* The front door. Browsers allow sound only after a click: the click on the door loads the page once more (?in), and then the tune may start by itself.
+   A link with a #part skips the door, and so does the keyboard when it moves on. */
+body:not(:has(:target, :is(header, main, footer) :focus-visible)) { --door: visible; height: 100dvh; overflow: hidden; }
+body:has(:target) .door { animation: open .6s steps(6); }
+.door {
+  --star: conic-gradient(from 270deg at var(--c) var(--c), var(--stone-dark) 90deg, #0000 0);
+  position: fixed; inset: 0; z-index: 10; visibility: var(--door, hidden); display: flex; flex-direction: column; overflow: hidden; text-align: center;
+  background: radial-gradient(circle 70vmin at 50% 62%, #f0a04040, #0000), var(--star) calc(7 * var(--c)) calc(9 * var(--c)) / calc(37 * var(--c)) calc(29 * var(--c)),
+    var(--star) calc(23 * var(--c)) calc(20 * var(--c)) / calc(53 * var(--c)) calc(41 * var(--c)), var(--star) calc(44 * var(--c)) calc(4 * var(--c)) / calc(71 * var(--c)) calc(47 * var(--c)), var(--ink);
+}
+.door::after { inset: 0; }
+.door a { color: inherit; }
+.door > a { flex: 1; display: flex; flex-direction: column; align-items: center; text-decoration: none; }
+.door b { padding-top: .1em; font-size: min(21 * var(--c), 21.6vw, 25vh); color: var(--weld); white-space: nowrap; }
+.door strong { position: relative; z-index: 2; padding: .35em 1.5em .45em; font-size: 26px; }
+.door > a:hover strong { color: var(--madder); }
+.door > p { padding: 1rem 1.5rem max(1.5rem, 4vh); }
+.entrance { --k: round(down, 1.35vh, 1px); position: relative; width: 26em; height: 33em; margin: auto 0 1.3rem; font-size: var(--k); }
+/* The lawn, and the flowers on it. */
+.entrance::before, .entrance::after { content: ""; position: absolute; z-index: -1; left: calc(50% - 50vw); top: calc(32 * var(--k)); width: 100vw; height: 100vh; font-size: var(--u); }
+.entrance::before { background: var(--ground); }
+.entrance::after { opacity: .6; background: var(--art); mask: linear-gradient(90deg, #000 calc(50% - 17rem), #0000 calc(50% - 14rem) calc(50% + 14rem), #000 calc(50% + 17rem)); }
+.lantern, .sign { position: absolute; display: none; }
+.lantern { left: -11em; top: 12em; width: 7em; height: 9em; }
+.lantern::before { content: ""; position: absolute; z-index: -1; inset: -14em; background: radial-gradient(#f0a0405c, #0000 70%); animation: flicker 2.4s steps(3) infinite; }
+.sign { right: -18em; top: 11em; width: 13em; height: 9em; }
+
+/* Flowers grow where no text stands: a far meadow and a near one. Both move slower than the page, the far one slowest. */
+header::before, main::before, header::after, main::after {
+  content: ""; position: absolute; inset: calc(-1 * var(--sink)) 0 0; z-index: -1; opacity: .5; font-size: var(--u); background: var(--art);
+  --sink: 600px; --in: max(43 * var(--u), 21rem); --out: calc(var(--in) + 6 * var(--u));
   --sides: linear-gradient(90deg, #000 calc(50% - var(--out)), #0000 calc(50% - var(--in)) calc(50% + var(--in)), #000 calc(50% + var(--out)));
   mask: var(--sides);
 }
-header::before { mask: var(--sides), linear-gradient(#0000, #000 4rem) 0 100% / 100% calc(var(--names) + 16 * var(--u) + 9.5rem) no-repeat; }
-main::before { --in: max(59 * var(--u), 21rem); }
-header, main { position: relative; overflow-x: clip; }
+header::before, main::before { --sink: 1600px; opacity: .3; font-size: max(2px, var(--u) / 2); }
+header::before, header::after { mask: var(--sides), linear-gradient(#0000, #000 4rem) 0 100% / 100% calc(var(--names) + 16 * var(--u) + 9.5rem) no-repeat; }
+main::before, main::after { --in: max(59 * var(--u), 21rem); }
+header, main { position: relative; overflow: clip; }
+@supports (animation-timeline: scroll()) {
+  header::before, main::before, header::after, main::after { animation: sink linear; animation-timeline: scroll(root); }
+}
+@media (max-width: 979px) { main::before, main::after { content: none; } }
 
 /* The room */
 header, footer::before { border-top: calc(2 * var(--c)) solid; border-image: repeating-linear-gradient(90deg, var(--madder) 0 calc(4 * var(--c)), var(--weld) 0 calc(5 * var(--c)), var(--woad) 0 calc(9 * var(--c)), var(--weld) 0 calc(10 * var(--c))) 1; }
@@ -54,7 +86,7 @@ header {
   background: radial-gradient(circle var(--glow) at calc(50% - 59.5 * var(--u)) var(--lamp), #f0a0405c, #0000), radial-gradient(circle var(--glow) at calc(50% + 59.5 * var(--u)) var(--lamp), #f0a0405c, #0000);
 }
 /* Jacquard 12 is drawn on 21 rows, so 21 stitches put its pixels on the grid. */
-h1 { padding-top: .1em; font-size: min(21 * var(--c), 21.6vw); color: var(--weld); white-space: nowrap; }
+h1 { scroll-margin-top: 100px; padding-top: .1em; font-size: min(21 * var(--c), 21.6vw); color: var(--weld); white-space: nowrap; }
 header > p { width: min(33rem, 100% - 3rem); margin: 0 auto; font-size: clamp(17px, 2 * var(--u), 20px); }
 header > p:first-of-type { width: auto; margin-bottom: .6em; padding: 0 1.5rem; font-size: clamp(24px, 3 * var(--u), 30px); font-weight: 700; line-height: 1.25; text-wrap: balance; }
 
@@ -78,7 +110,7 @@ summary:hover, .you:hover, .table [open] > summary { color: var(--weld); }
 :focus-visible { outline: 3px dashed var(--weld); outline-offset: 2px; }
 
 /* Linen with cut corners: speech bubbles and pages. */
-.table p, .poem, .story {
+.table p, .poem, .story, .door strong {
   --b: max(5px, var(--u)); color: var(--ink);
   background: linear-gradient(var(--linen) 0 0) 50% / calc(100% - 2 * var(--b)) 100% no-repeat, linear-gradient(var(--linen) 0 0) 50% / 100% calc(100% - 2 * var(--b)) no-repeat;
 }
@@ -96,7 +128,7 @@ summary:hover, .you:hover, .table [open] > summary { color: var(--weld); }
 }
 
 /* Figures. Inside them 1em is one stitch. */
-.bot, .mug, .hearth, .fire, .biscuit, .biscuit::after, .quill, .lute, .book { background: var(--art); background-repeat: no-repeat; }
+.bot, .mug, .hearth, .fire, .biscuit, .biscuit::after, .quill, .lute, .book, .entrance, .lantern, .sign { background: var(--art); background-repeat: no-repeat; }
 .bot { position: relative; width: 14em; height: 16em; margin-left: .5em; font-size: var(--u); }
 .bot::before, .bot::after { content: ""; position: absolute; background: var(--lids); background-repeat: no-repeat; }
 .bot::before { inset: 0; opacity: 0; animation: blink var(--t) step-end infinite; }
@@ -173,29 +205,36 @@ body:has(.two :checked) .you { --drink: var(--ember); --top: var(--flame); }
 .shelf > * { grid-column: 1 / -1; min-width: 0; }
 .shelf > h2, .shelf > p { text-align: center; }
 .shelf > p { max-width: 40rem; margin: -1rem auto 0; }
-.shelf h3 { font: 400 42px/1 Jacquard, serif; }
+.shelf h3, .tune h3 { font: 400 42px/1 Jacquard, serif; }
 .poem, .story { position: relative; z-index: 2; padding: 1.4rem 1.3rem 1.6rem; }
 .poem h3, .story h3 { color: var(--madder); }
 .poem p, .story p { margin-top: .8em; }
 .poem p, .story p, .rules li { text-wrap: pretty; }
 .poem { font-size: 17px; }
-.tune { padding-top: 1rem; text-align: center; }
+.tune { padding: calc(5 * var(--c)) 1.5rem 0; text-align: center; }
 .tune h3 { color: var(--weld); }
 .tune p { max-width: 38rem; margin: .5rem auto 1.2rem; }
-audio, .tune details { position: relative; z-index: 2; }
-audio { width: min(100%, 420px); filter: sepia(.5); }
+/* The player follows the visitor: full size at its place by the tune, elsewhere cut down to its play button in the corner.
+   Reached by keyboard it shows in full, so no control has the focus out of sight. */
+.player { position: sticky; inset-block: 1rem; z-index: 3; height: 54px; container-type: scroll-state; pointer-events: none; }
+audio { display: block; width: min(100% - 3rem, 420px); margin: 0 auto; filter: sepia(.5); pointer-events: auto; }
+@container scroll-state((stuck: top) or (stuck: bottom)) {
+  audio { position: fixed; right: 1rem; bottom: 1rem; width: 300px; }
+  audio:not(:focus-visible) { right: calc(1rem - 246px); clip-path: circle(21px at 26px); }
+}
+.notes { position: relative; z-index: 2; padding: 0 1.5rem; text-align: center; }
 pre { overflow-x: auto; width: fit-content; max-width: 100%; margin: .8rem auto 0; font: 15px/1.5 ui-monospace, Menlo, Consolas, monospace; text-align: left; }
 summary { cursor: pointer; }
 /* The band is the score. One step is one eighth, in the tempo of the tune. It moves while the tune plays.
-   Browsers without :playing move it from the click on the player until the focus leaves. */
-.band { position: relative; height: 22em; margin: 1.5rem calc(50% - 50vw) 1.2rem; overflow: hidden; border: solid var(--oak); border-width: 1em 0; box-sizing: content-box; background: var(--ink); font-size: var(--c); }
+   Browsers without :playing move it after the door, or from a click on the player until the focus leaves. */
+.band { position: relative; height: 22em; margin: 1.5rem 0 1.2rem; overflow: hidden; border: solid var(--oak); border-width: 1em 0; box-sizing: content-box; background: var(--ink); font-size: var(--c); }
 .band::before { content: ""; position: absolute; inset: 0 -24em 0 calc(50% - 192em); background: var(--art); background-repeat: repeat-x; animation: weave 7.2727s steps(24) infinite paused; }
 .band::after { position: absolute; inset: 0 auto 0 50%; width: 2px; background: var(--linen); }
-.tune:has(audio:playing) .band::before { animation-play-state: running; }
-.tune:has(audio:playing) .band::after { content: ""; }
+main:has(audio:playing) .band::before { animation-play-state: running; }
+main:has(audio:playing) .band::after { content: ""; }
 @supports not selector(:playing) {
-  .tune:has(audio:focus-within) .band::before { animation-play-state: running; }
-  .tune:has(audio:focus-within) .band::after { content: ""; }
+  body:has(#inn:target, audio:focus-within) .band::before { animation-play-state: running; }
+  body:has(#inn:target, audio:focus-within) .band::after { content: ""; }
 }
 
 .rules li { counter-increment: rule; display: grid; grid-template-columns: 38px 1fr; }
@@ -224,6 +263,8 @@ footer { display: grid; }
 
 @media (min-width: 760px) {
   .wide { display: inline; }
+  .entrance { --k: round(down, min(1.35vh, 1.55vw), 1px); }
+  .lantern, .sign { display: block; }
   .loop ul { grid-template-columns: repeat(3, 1fr); }
   .poem { grid-column: 1; align-self: start; }
   .story { grid-column: 2; }
@@ -260,5 +301,8 @@ footer { display: grid; }
 @keyframes sip { 0%, 86%, 100% { translate: 0; } 90%, 95% { translate: -3em -3em; } }
 @keyframes run { to { background-position: var(--d) 0, 100% var(--d), calc(-1 * var(--d)) 100%, 0 calc(-1 * var(--d)); } }
 @keyframes weave { to { translate: -24em; } }
+@keyframes sink { to { translate: 0 var(--sink); } }
+@keyframes open { from { visibility: visible; } to { visibility: visible; opacity: 0; } }
+@keyframes flicker { 50% { opacity: .7; } }
 @keyframes snore { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }

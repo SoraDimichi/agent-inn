@@ -152,8 +152,38 @@
     var(--t-ink) 1em 11em/5em 1em, var(--t-ink) 7em 9em/4em 1em, var(--t-linen) 5em 7em/1em 1em, var(--t-linen) 1em 7em/3em 1em,
     var(--t-linen) 7em 7em/5em 1em, var(--t-linen) 4em 4em/3em 3em, var(--t-linen) 0 8em/13em 5em;
 }
+.entrance {
+  --art: var(--t-flame) 11em 8em/1em 1em, var(--t-flame) 11em 10em/1em 2em, var(--t-flame) 13em 8em/2em 1em, var(--t-flame) 13em 10em/2em 2em,
+    var(--t-stone-dark) 4em 6em/1em 1em, var(--t-stone-dark) 7em 2em/1em 1em, var(--t-stone-dark) 3em 5em/1em 1em, var(--t-stone-dark) 20em 3em/1em 1em,
+    var(--t-stone-dark) 17em 2em/1em 1em, var(--t-stone-dark) 23em 6em/1em 1em, var(--t-stone-dark) 5em 7em/1em 1em, var(--t-stone-dark) 0 30em/1em 1em,
+    var(--t-stone-dark) 8em 4em/1em 1em, var(--t-stone-dark) 19em 2em/1em 1em, var(--t-stone-dark) 22em 9em/3em 1em, var(--t-stone-dark) 20em 5em/1em 2em,
+    var(--t-stone-dark) 13em 0/2em 1em, var(--t-stone-dark) 16em 3em/1em 2em, var(--t-stone-dark) 16em 1em/2em 1em, var(--t-stone-dark) 7em 3em/2em 1em,
+    var(--t-stone-dark) 22em 15em/4em 1em, var(--t-stone-dark) 22em 20em/4em 1em, var(--t-stone-dark) 22em 25em/4em 1em,
+    var(--t-stone-dark) 24em 7em/1em 3em, var(--t-stone-dark) 0 17em/14em 1em, var(--t-stone-dark) 0 27em/14em 1em, var(--t-stone-dark) 0 10em/4em 1em,
+    var(--t-stone-dark) 12em 0/1em 4em, var(--t-stone-dark) 0 22em/4em 1em, var(--t-stone-dark) 21em 4em/2em 2em, var(--t-stone-dark) 4em 26em/10em 2em,
+    var(--t-stone-dark) 4em 17em/10em 2em, var(--t-stone-dark) 25em 10em/1em 21em, var(--t-stone-dark) 0 32em/26em 1em, var(--t-weld) 9em 10em/3em 1em,
+    var(--t-weld) 13em 6em/1em 1em, var(--t-weld) 19em 23em/1em 1em, var(--t-weld) 19em 20em/1em 1em, var(--t-weld) 16em 10em/1em 1em,
+    var(--t-weld) 20em 21em/1em 2em, var(--t-weld) 12em 13em/2em 1em, var(--t-weld) 18em 21em/1em 2em, var(--t-weld) 10em 7em/2em 2em,
+    var(--t-weld) 10em 10em/2em 3em, var(--t-weld) 13em 7em/3em 2em, var(--t-weld) 13em 10em/3em 3em, var(--t-oak-dark) 13em 5em/1em 1em,
+    var(--t-oak-dark) 17em 9em/1em 2em, var(--t-oak-dark) 10em 6em/7em 8em, var(--t-oak-dark) 12em 4em/1em 26em, var(--t-oak-dark) 8em 5em/1em 25em,
+    var(--t-oak-dark) 4em 10em/1em 20em, var(--t-oak-dark) 16em 5em/1em 25em, var(--t-oak-dark) 20em 8em/1em 22em, var(--t-oak-dark) 8em 7em/9em 6em,
+    var(--t-stone) 2em 6em/5em 1em, var(--t-stone) 19em 2em/1em 5em, var(--t-stone) 11em 0/4em 1em, var(--t-stone) 6em 2em/3em 4em,
+    var(--t-stone) 15em 4em/8em 1em, var(--t-stone) 5em 3em/6em 2em, var(--t-stone) 20em 4em/3em 6em, var(--t-stone) 18em 2em/2em 4em,
+    var(--t-stone) 3em 4em/4em 3em, var(--t-stone) 1em 7em/4em 3em, var(--t-stone) 8em 1em/10em 3em, var(--t-stone) 5em 30em/21em 2em,
+    var(--t-stone) 22em 7em/3em 25em, var(--t-stone) 0 11em/5em 21em, var(--t-oak) 5em 4em/18em 26em;
+}
+.lantern {
+  --art: var(--t-ember) 3em 4em/1em 2em, var(--t-flame) 2em 3em/3em 4em, var(--t-weld) 3em 0/1em 1em, var(--t-weld) 2em 1em/2em 8em,
+    var(--t-weld) 1em 2em/4em 6em, var(--t-weld-dark) 4em 1em/1em 8em, var(--t-weld-dark) 5em 2em/1em 6em;
+}
+.sign {
+  --art: var(--t-stone-dark) 12em 0/1em 1em, var(--t-linen) 2em 3em/3em 1em, var(--t-weld) 2em 4em/3em 4em, var(--t-stone) 5em 6em/2em 1em,
+    var(--t-stone) 5em 4em/2em 1em, var(--t-stone) 10em 1em/1em 1em, var(--t-stone) 2em 1em/1em 1em, var(--t-stone) 6em 4em/1em 3em,
+    var(--t-stone) 0 0/13em 1em, var(--t-oak-dark) 12em 2em/1em 1em, var(--t-oak-dark) 2em 8em/11em 1em, var(--t-oak-dark) 11em 3em/2em 6em,
+    var(--t-oak) 1em 2em/12em 7em;
+}
 /* Four flowers on tiles of different sizes, so the meadow does not repeat in view. */
-header::before, main::before {
+header::before, header::after, main::before, main::after, .entrance::after {
   --art: conic-gradient(from 270deg at 1em 1em, var(--weld) 90deg, #0000 0) 5em 3em/23em 19em,
     conic-gradient(from 270deg at 1em 3em, var(--linen) 90deg, #0000 0) 5em 2em/23em 19em,
     conic-gradient(from 270deg at 3em 1em, var(--linen) 90deg, #0000 0) 4em 3em/23em 19em,
