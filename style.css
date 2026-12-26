@@ -220,7 +220,7 @@ body:has(.two :checked) .you { --drink: var(--ember); --top: var(--flame); }
 audio { display: block; width: min(100% - 3rem, 420px); margin: 0 auto; filter: sepia(.5); pointer-events: auto; }
 @container scroll-state((stuck: top) or (stuck: bottom)) {
   audio { position: fixed; right: 1rem; bottom: 1rem; width: 300px; }
-  audio:not(:focus-visible) { right: calc(1rem - 246px); clip-path: circle(21px at 26px); }
+  audio:not(:focus-visible) { right: calc(1rem - 246px); clip-path: circle(18px at 26px); }
 }
 .notes { position: relative; z-index: 2; padding: 0 1.5rem; text-align: center; }
 pre { overflow-x: auto; width: fit-content; max-width: 100%; margin: .8rem auto 0; font: 15px/1.5 ui-monospace, Menlo, Consolas, monospace; text-align: left; }
