@@ -1,0 +1,224 @@
+@font-face { font-family: Jacquard; src: url(fonts/jacquard-12.woff2); }
+@font-face { font-family: Caladea; src: url(fonts/caladea-400.woff2); }
+@font-face { font-family: Caladea; src: url(fonts/caladea-700.woff2); font-weight: 700; }
+
+/* The page is one tapestry. --u is one stitch: figures, title and patterns share that grid.
+   --c is the stitch of the wide bands, which must stay visible on a phone. */
+:root {
+  --u: 3px; --c: max(4px, var(--u)); --names: 26px;
+  --ground: #17332f; --ink: #0f2220; --linen: #f2e6c6; --stone: #c4bda4; --stone-dark: #9a937c;
+  --oak: #96602f; --oak-dark: #6f4420; --weld: #dba43a; --weld-dark: #b37d22; --flame: #f7d77e; --ember: #d9622b;
+  --madder: #a63a2c; --madder-dark: #7a2820; --woad: #6f9fb6; --woad-dark: #4d7a92; --leaf: #7fa268; --leaf-dark: #5d7d4a;
+  --rose: #e09a86; --rose-dark: #bf7663; --plum: #8a6189; --plum-dark: #684667; --frost: #b5d9e0; --stout: #40231a; --cider: #e39b2d;
+}
+@media (min-width: 480px) { :root { --u: 4px; } }
+@media (min-width: 760px) { :root { --u: 6px; --names: 34px; } }
+@media (min-width: 980px) { :root { --u: 8px; --names: 40px; } }
+@media (min-width: 1200px) { :root { --u: 10px; } }
+
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--ink); -webkit-text-size-adjust: 100%; }
+body { position: relative; isolation: isolate; background: var(--ground); color: var(--linen); font: 1.125rem/1.4 Caladea, Cambria, Georgia, serif; }
+h1, h2 { font-family: Jacquard, serif; font-weight: 400; line-height: 1; }
+h2 { font-size: min(63px, 16.2vw); color: var(--weld); }
+main p, main span { text-wrap: balance; }
+i { display: block; }
+ol, ul { padding: 0; list-style: none; }
+
+/* Cross-stitch texture: over the art and the big lettering, under the text. */
+body::after {
+  content: ""; position: absolute; inset: 0 0 calc(6 * var(--c)); z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(circle at 0 0, rgb(0 0 0 / .4) 0 12%, #0000 16%) 0 0 / var(--u) var(--u),
+    linear-gradient(45deg, #0000 36%, rgb(255 255 255 / .07) 36% 64%, #0000 64%) 0 0 / var(--u) var(--u),
+    linear-gradient(-45deg, #0000 36%, rgb(0 0 0 / .1) 36% 64%, #0000 64%) 0 0 / var(--u) var(--u);
+}
+p, h3, ol li, summary span, .you span, .drinks b, .drinks label span { position: relative; z-index: 2; }
+
+/* Flowers grow where no text stands. */
+header::before, main::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5; font-size: var(--u); background: var(--art);
+  --in: max(43 * var(--u), 21rem); --out: calc(var(--in) + 6 * var(--u));
+  --sides: linear-gradient(90deg, #000 calc(50% - var(--out)), #0000 calc(50% - var(--in)) calc(50% + var(--in)), #000 calc(50% + var(--out)));
+  mask: var(--sides);
+}
+header::before { mask: var(--sides), linear-gradient(#0000, #000 4rem) 0 100% / 100% calc(var(--names) + 16 * var(--u) + 9.5rem) no-repeat; }
+main::before { --in: max(59 * var(--u), 21rem); }
+header, main { position: relative; }
+
+/* The room */
+header, footer::before { border-top: calc(2 * var(--c)) solid; border-image: repeating-linear-gradient(90deg, var(--madder) 0 calc(4 * var(--c)), var(--weld) 0 calc(5 * var(--c)), var(--woad) 0 calc(9 * var(--c)), var(--weld) 0 calc(10 * var(--c))) 1; }
+header {
+  text-align: center; overflow-x: clip;
+  --glow: max(28 * var(--u), 120px); --lamp: calc(100% - var(--names) - 12 * var(--u));
+  background: radial-gradient(circle var(--glow) at calc(50% - 59.5 * var(--u)) var(--lamp), #f0a0405c, #0000), radial-gradient(circle var(--glow) at calc(50% + 59.5 * var(--u)) var(--lamp), #f0a0405c, #0000);
+}
+/* Jacquard 12 is drawn on 21 rows, so 21 stitches put its pixels on the grid. */
+h1 { padding-top: .1em; font-size: min(21 * var(--c), 21.6vw); color: var(--weld); white-space: nowrap; }
+header > p { width: min(33rem, 100% - 3rem); margin: 0 auto; font-size: clamp(17px, 2 * var(--u), 20px); }
+header > p:first-of-type { width: auto; margin-bottom: .6em; padding: 0 1.5rem; font-size: clamp(24px, 3 * var(--u), 30px); font-weight: 700; line-height: 1.25; text-wrap: balance; }
+
+/* The long table */
+.table {
+  position: relative; display: grid; grid-template-columns: repeat(7, calc(15 * var(--u))); justify-content: center; padding-top: 10.4rem;
+  --p: var(--u); --y: calc(100% - var(--names));
+  background: var(--plank), linear-gradient(var(--madder) 0 0) 0 100% / 100% var(--names) no-repeat;
+}
+.table, .fireside::before {
+  --seam: conic-gradient(from 270deg at var(--p) calc(2 * var(--p)), var(--oak-dark) 90deg, #0000 0); --size: calc(24 * var(--p)) calc(3 * var(--p)) repeat-x;
+  --plank: var(--seam) calc(5 * var(--p)) var(--y) / var(--size), var(--seam) calc(17 * var(--p)) calc(var(--y) + var(--p)) / var(--size),
+    linear-gradient(var(--oak) 92%, var(--oak-dark) 0) 0 var(--y) / var(--size);
+}
+.table::before, .table::after { content: ""; position: absolute; left: calc(50% - 76 * var(--u)); bottom: calc(var(--names) + var(--u)); width: 20em; height: 13em; font-size: var(--u); background: var(--art); background-repeat: no-repeat; }
+.table::after { left: calc(50% + 56 * var(--u)); scale: -1 1; }
+summary, .you { display: block; cursor: pointer; list-style: none; font-size: clamp(12px, 2.4 * var(--u), 20px); line-height: var(--names); font-weight: 700; }
+summary { position: relative; }
+summary::-webkit-details-marker { display: none; }
+summary:hover, .you:hover, [open] > summary { color: var(--weld); }
+:focus-visible { outline: 3px dashed var(--weld); outline-offset: 2px; }
+
+.table p {
+  --w: min(440px, 100% - 2.5rem); --b: max(5px, var(--u));
+  position: absolute; bottom: calc(var(--names) + 16.3 * var(--u) + 2 * var(--b)); width: var(--w);
+  left: clamp(1.25rem, 50% + (var(--seat) * 15 - 1.5) * var(--u) - var(--w) / 2, 100% - var(--w) - 1.25rem);
+  padding: calc(1.2 * var(--b)) calc(1.7 * var(--b)); color: var(--ink); font-size: clamp(19px, 2.3 * var(--u), 23px); line-height: 1.28; text-align: left;
+  background: linear-gradient(var(--linen) 0 0) 50% / calc(100% - 2 * var(--b)) 100% no-repeat, linear-gradient(var(--linen) 0 0) 50% / 100% calc(100% - 2 * var(--b)) no-repeat;
+}
+.table b { display: block; color: var(--madder); font-size: .78em; }
+[open] > summary::after {
+  --b: max(5px, var(--u));
+  content: ""; position: absolute; z-index: 2; left: calc(6 * var(--u) - 1.5 * var(--b)); bottom: calc(100% + .3 * var(--u)); width: calc(3 * var(--b)); height: calc(2 * var(--b));
+  background: linear-gradient(var(--linen) 0 0) 0 0 / 100% 50% no-repeat, linear-gradient(var(--linen) 0 0) 50% / 34% 100% no-repeat;
+}
+
+/* Figures. Inside them 1em is one stitch. */
+.bot, .mug, .hearth, .fire, .biscuit, .biscuit::after, .quill, .lute, .book { background: var(--art); background-repeat: no-repeat; }
+.bot { position: relative; width: 14em; height: 16em; margin-left: .5em; font-size: var(--u); }
+.bot::before, .bot::after { content: ""; position: absolute; background: var(--lids); background-repeat: no-repeat; }
+.bot::before { inset: 0; opacity: 0; animation: blink var(--t) step-end infinite; }
+.bot::after, .mug { width: 5em; height: 5em; background: var(--art); background-repeat: no-repeat; }
+.bot::after { left: 9em; top: 10em; animation: sip calc(var(--t) * 2) steps(3) infinite; }
+[open] .bot::after { animation: none; translate: 0 -3em; }
+
+.cron { --seat: -3; --t: 5s; }
+.nit { --seat: -2; --t: 7s; }
+.webster { --seat: -1; --t: 6s; }
+.dolores { --seat: 1; --t: 8s; }
+.babel { --seat: 2; --t: 6.6s; }
+.maestro { --seat: 3; --t: 5.6s; }
+.nit, .maestro, .cache { --drink: var(--cider); --top: var(--linen); }
+.webster, .dark { --drink: var(--stout); --top: var(--linen); }
+.babel, .garbage { --drink: var(--plum); --top: var(--leaf); }
+.cron, .zero { --drink: var(--frost); --top: var(--linen); }
+.dolores, .two { --drink: var(--ember); --top: var(--flame); }
+
+/* Your seat: only the pattern, until a drink is picked. Then you get stitched in, row by row. */
+.you { position: relative; --t: 4.4s; --lids: none; --drink: var(--cider); --top: var(--linen); }
+.pattern, .pattern::after {
+  --t-linen: linear-gradient(#4a6a63 0 0); --t-stone: var(--t-linen); --t-drink: var(--t-linen); --t-top: var(--t-linen);
+  --t-weld: linear-gradient(#37554f 0 0); --t-weld-dark: var(--t-weld); --t-ink: linear-gradient(var(--ground) 0 0); animation: none;
+}
+.stitched { position: absolute; top: 0; clip-path: inset(100% 0 0); transition: clip-path 1.6s steps(16); }
+.after, .wide { display: none; }
+body:has(:checked) .before { display: none; }
+body:has(:checked) .after { display: inline; }
+body:has(:checked) .you { color: var(--weld); pointer-events: none; }
+body:has(:checked) .stitched { clip-path: inset(0); }
+body:has(.dark :checked) .you { --drink: var(--stout); }
+body:has(.garbage :checked) .you { --drink: var(--plum); --top: var(--leaf); }
+body:has(.zero :checked) .you { --drink: var(--frost); }
+body:has(.two :checked) .you { --drink: var(--ember); --top: var(--flame); }
+
+/* Drinks, on the cloth */
+.drinks {
+  display: grid; padding: 14px max(1rem, 50% - 200px) calc(8 * var(--c));
+  background:
+    repeating-linear-gradient(90deg, var(--madder) 0 calc(6 * var(--c)), #0000 0 calc(9 * var(--c))) 0 100% / 100% calc(3 * var(--c)) no-repeat,
+    linear-gradient(90deg, #0000 var(--c), var(--weld) 0) 0 calc(100% - 4 * var(--c)) / calc(3 * var(--c)) var(--c) repeat-x,
+    linear-gradient(var(--madder) 0 0) 0 0 / 100% calc(100% - 3 * var(--c)) no-repeat;
+}
+.drinks h2 { font-size: min(42px, 10.8vw); color: var(--linen); }
+.drinks h2, .drinks > p { grid-column: 1 / -1; text-align: center; }
+.drinks > p { margin: 2px 0 14px; font-size: 17px; }
+.drinks label { position: relative; display: grid; grid-template-columns: 62px 1fr; align-content: center; min-height: 78px; padding: 6px 0; margin-bottom: 6px; line-height: 1.3; cursor: pointer; }
+.drinks b { font-size: 20px; }
+.drinks label > span { grid-column: 2; font-size: 1rem; }
+.drinks input { appearance: none; position: absolute; inset: 0; margin: 0; cursor: pointer; }
+.drinks label:hover b { color: var(--flame); }
+.drinks input:checked { outline: 3px dashed var(--weld); outline-offset: -3px; }
+.mug { grid-row: 1 / 3; margin-left: 10px; align-self: center; font-size: 8px; }
+
+/* The idle loop: a running stitch that really runs, one stitch at a time. */
+.loop, .rules { padding: calc(7 * var(--c)) max(1.5rem, 50% - 570px) 0; }
+.loop { text-align: center; }
+.loop h2 { margin: 0 -1rem; }
+.loop > p { max-width: 40rem; margin: .5rem auto 1.8rem; }
+.loop ul {
+  --s: linear-gradient(90deg, var(--weld) 66.6%, #0000 0); --v: linear-gradient(var(--weld) 66.6%, #0000 0); --d: calc(3 * var(--c));
+  display: grid; gap: 2rem 0; padding: calc(4 * var(--c)) calc(2 * var(--c));
+  background: var(--s) 0 0 / var(--d) var(--c) repeat-x, var(--v) 100% 0 / var(--c) var(--d) repeat-y, var(--s) 0 100% / var(--d) var(--c) repeat-x, var(--v) 0 0 / var(--c) var(--d) repeat-y;
+  animation: run 3s steps(3) infinite;
+}
+.loop li { padding: 0 1.2rem; }
+.loop li i { width: 13em; height: 14em; margin: 0 auto 1rem; font-size: 8px; }
+.loop h3 { font-size: 23px; line-height: 1.3; }
+.loop ul + p { margin-top: 1.6rem; }
+
+.rules li { counter-increment: rule; display: grid; grid-template-columns: 38px 1fr; }
+.rules ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.4rem 24px; margin-top: 1rem; }
+.rules li::before { content: counter(rule); font: 63px/.62 Jacquard, serif; color: var(--rose); }
+
+/* The fireside */
+footer { padding-top: calc(9 * var(--c)); text-align: center; }
+.fireside { --f: 5px; position: relative; padding-top: calc(26 * var(--f)); margin-bottom: 1.2rem; }
+.fireside::before { content: ""; position: absolute; left: 0; right: 0; top: calc(26 * var(--f)); height: calc(3 * var(--c)); --p: var(--c); --y: 0px; background: var(--plank); }
+.hearth, .biscuit { position: absolute; font-size: var(--f); }
+.hearth { width: 36em; height: 26em; top: 0; left: calc(50% - 32em); }
+.hearth::before { content: ""; position: absolute; z-index: -1; inset: -20em -28em -6em; background: radial-gradient(#d9622b6b, #0000 70%); }
+.fire { position: absolute; left: 11em; top: 11em; width: 14em; height: 13em; }
+.biscuit { left: calc(50% + 9em); top: 21em; width: 16em; height: 5em; }
+.biscuit::after { content: ""; position: absolute; left: 14em; top: -11em; width: 16em; height: 11em; font-size: .7em; animation: snore 4s steps(4) infinite; }
+.fireside h2 { padding: calc(5 * var(--c)) .5rem 0; line-height: 58px; }
+footer > p { max-width: 38rem; margin: 0 auto 1rem; padding: 0 1.5rem; }
+footer > p:last-of-type { color: var(--stone); font-size: 15px; }
+footer::before { content: ""; display: block; order: 1; margin-top: 1rem; }
+footer::after {
+  content: ""; display: block; order: 2; height: calc(6 * var(--c));
+  background: linear-gradient(90deg, #0000 15%, var(--linen) 0 35%, #0000 0) 0 0 / calc(2 * var(--c)) calc(5 * var(--c)) repeat-x, linear-gradient(90deg, #0000 65%, var(--linen) 0 85%, #0000 0) 0 0 / calc(2 * var(--c)) calc(4 * var(--c)) repeat-x, var(--ink);
+}
+footer { display: grid; }
+
+@media (min-width: 760px) {
+  .wide { display: inline; }
+  .loop ul { grid-template-columns: repeat(3, 1fr); }
+  .fireside { --f: 6px; }
+}
+@media (min-width: 980px) {
+  h2 { font-size: 84px; }
+  .drinks { grid-template-columns: repeat(5, 1fr); padding: 24px max(1rem, 50% - 550px) calc(8 * var(--c)); }
+  .drinks h2 { font-size: 63px; }
+  .drinks > p, .loop > p { font-size: 20px; }
+  .drinks label { grid-template-columns: 1fr; align-content: start; justify-items: center; min-height: 162px; margin: 0; padding: 16px 13px; text-align: center; }
+  .drinks b { font-size: clamp(20px, 1.6vw, 23px); }
+  .drinks label > span { grid-column: 1; font-size: 18px; }
+  .mug { grid-row: auto; margin: 0 0 8px; font-size: var(--u); }
+  .rules ol { grid-template-columns: repeat(3, 1fr); gap: 2rem 24px; font-size: 20px; }
+  .rules li::before { font-size: 84px; }
+  .rules li { grid-template-columns: 48px 1fr; }
+  footer { grid-template-columns: 1fr 1fr; padding-top: calc(8 * var(--c)); text-align: left; }
+  footer::before, footer::after, .fireside { grid-column: 1 / -1; }
+  .fireside { --f: var(--u); padding-bottom: calc(3 * var(--c)); }
+  .fireside h2 { position: absolute; top: 0; left: calc(50% + 8 * var(--u)); max-width: 620px; padding: 0; font-size: 63px; line-height: 66px; }
+  .hearth { left: calc(50% - 57em); }
+  .biscuit { left: calc(50% - 16em); }
+  footer > p { max-width: none; font-size: 19px; }
+  footer > p:first-of-type { padding-left: max(1.5rem, 100% - 570px); }
+  footer > p:last-of-type { padding: 0 max(1.5rem, 100% - 570px) 0 calc(8 * var(--u)); font-size: 17px; }
+}
+@media (min-width: 1200px) { .fireside h2 { font-size: 84px; line-height: 88px; } }
+
+@keyframes blink { 0%, 96% { opacity: 0; } 97%, 99% { opacity: 1; } }
+@keyframes sip { 0%, 86%, 100% { translate: 0; } 90%, 95% { translate: -3em -3em; } }
+@keyframes run { to { background-position: var(--d) 0, 100% var(--d), calc(-1 * var(--d)) 100%, 0 calc(-1 * var(--d)); } }
+@keyframes snore { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
