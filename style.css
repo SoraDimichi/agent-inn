@@ -200,7 +200,7 @@ body:has(.two :checked) .you { --drink: var(--ember); --top: var(--flame); }
 .shelf > * { grid-column: 1 / -1; min-width: 0; }
 .shelf > h2, .shelf > p { text-align: center; }
 .shelf > p { max-width: 40rem; margin: -1rem auto 0; }
-.shelf h3, .tune h3 { font: 400 42px/1 Jacquard, serif; }
+.shelf h3, .tune h3, .told h3 { font: 400 42px/1 Jacquard, serif; }
 .poem, .story { position: relative; z-index: 2; padding: 1.4rem 1.3rem 1.6rem; }
 .poem h3, .story h3 { color: var(--madder); }
 .poem p, .story p { margin-top: .8em; }
@@ -242,6 +242,13 @@ main:has(audio:playing) .band::after { content: ""; }
     var(--drop) 1em 7em / var(--tile), var(--drop) 13em 1em / var(--tile), var(--drop) 17em 9em / var(--tile), var(--drop) 5em 14em / var(--tile);
 }
 .window::after { z-index: 2; }
+.window + .notes { margin-top: 1rem; }
+.notes p { max-width: 40rem; margin: .8rem auto 0; }
+/* The story of the umbrella, open like a book. */
+.told { padding: calc(4 * var(--c)) max(1.5rem, 50% - 570px) 0; }
+.told .story { columns: 2 24rem; column-gap: 3rem; }
+.told h3 { column-span: all; margin-bottom: 1rem; }
+.told h3 + p { margin-top: 0; }
 .human { position: absolute; left: 53em; top: 10em; width: 15em; height: 19em; }
 .human::before { content: ""; position: absolute; left: -2em; top: 7em; width: 4em; height: 6em; animation: wave 5s step-end infinite; }
 
