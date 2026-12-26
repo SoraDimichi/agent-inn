@@ -21,7 +21,7 @@ html { background: var(--ink); -webkit-text-size-adjust: 100%; }
 body { position: relative; isolation: isolate; background: var(--ground); color: var(--linen); font: 1.125rem/1.4 Caladea, Cambria, Georgia, serif; }
 h1, h2, .door b { font-family: Jacquard, serif; font-weight: 400; line-height: 1; }
 h2 { font-size: min(63px, 16.2vw); color: var(--weld); }
-main p, main span { text-wrap: balance; }
+main p, main span, footer p { text-wrap: balance; }
 i { display: block; }
 ol, ul { padding: 0; list-style: none; }
 
@@ -62,21 +62,13 @@ body:has(:target) .door { animation: open .6s steps(6); }
 .lantern::before { content: ""; position: absolute; z-index: -1; inset: -14em; background: radial-gradient(#f0a0405c, #0000 70%); animation: flicker 2.4s steps(3) infinite; }
 .sign { right: -18em; top: 11em; width: 13em; height: 9em; }
 
-/* Flowers grow where no text stands: a far meadow and a near one. Both move slower than the page, the far one slowest. */
-header::before, main::before, header::after, main::after {
-  content: ""; position: absolute; inset: calc(-1 * var(--sink)) 0 0; z-index: -1; opacity: .5; font-size: var(--u); background: var(--art);
-  --sink: 600px; --in: max(43 * var(--u), 21rem); --out: calc(var(--in) + 6 * var(--u));
-  --sides: linear-gradient(90deg, #000 calc(50% - var(--out)), #0000 calc(50% - var(--in)) calc(50% + var(--in)), #000 calc(50% + var(--out)));
-  mask: var(--sides);
+/* The meadow is frozen: it stays where it is, and the whole inn slides over it. The middle stays clear for the text. */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; opacity: .5; font-size: var(--u); background: var(--art);
+  mask: linear-gradient(90deg, #000 calc(50% - 65 * var(--u)), #0000 calc(50% - 59 * var(--u)) calc(50% + 59 * var(--u)), #000 calc(50% + 65 * var(--u)));
 }
-header::before, main::before { --sink: 1600px; opacity: .3; font-size: max(2px, var(--u) / 2); }
-header::before, header::after { mask: var(--sides), linear-gradient(#0000, #000 4rem) 0 100% / 100% calc(var(--names) + 16 * var(--u) + 9.5rem) no-repeat; }
-main::before, main::after { --in: max(59 * var(--u), 21rem); }
+@media (max-width: 979px) { body::before { content: none; } }
 header, main { position: relative; overflow: clip; }
-@supports (animation-timeline: scroll()) {
-  header::before, main::before, header::after, main::after { animation: sink linear; animation-timeline: scroll(root); }
-}
-@media (max-width: 979px) { main::before, main::after { content: none; } }
 
 /* The room */
 header, footer::before { border-top: calc(2 * var(--c)) solid; border-image: repeating-linear-gradient(90deg, var(--madder) 0 calc(4 * var(--c)), var(--weld) 0 calc(5 * var(--c)), var(--woad) 0 calc(9 * var(--c)), var(--weld) 0 calc(10 * var(--c))) 1; }
@@ -110,7 +102,7 @@ summary:hover, .you:hover, .table [open] > summary { color: var(--weld); }
 :focus-visible { outline: 3px dashed var(--weld); outline-offset: 2px; }
 
 /* Linen with cut corners: speech bubbles and pages. */
-.table p, .poem, .story, .door strong {
+.table p, .poem, .story, .kept li, .door strong {
   --b: max(5px, var(--u)); color: var(--ink);
   background: linear-gradient(var(--linen) 0 0) 50% / calc(100% - 2 * var(--b)) 100% no-repeat, linear-gradient(var(--linen) 0 0) 50% / 100% calc(100% - 2 * var(--b)) no-repeat;
 }
@@ -128,7 +120,7 @@ summary:hover, .you:hover, .table [open] > summary { color: var(--weld); }
 }
 
 /* Figures. Inside them 1em is one stitch. */
-.bot, .mug, .hearth, .fire, .biscuit, .biscuit::after, .quill, .lute, .book, .entrance, .lantern, .sign { background: var(--art); background-repeat: no-repeat; }
+.bot, .mug, .hearth, .fire, .biscuit, .biscuit::after, .quill, .lute, .book, .entrance, .lantern, .sign, .keeper, .keeper::before, .keeper::after, .human, .human::before, .window::after { background: var(--art); background-repeat: no-repeat; }
 .bot { position: relative; width: 14em; height: 16em; margin-left: .5em; font-size: var(--u); }
 .bot::before, .bot::after { content: ""; position: absolute; background: var(--lids); background-repeat: no-repeat; }
 .bot::before { inset: 0; opacity: 0; animation: blink var(--t) step-end infinite; }
@@ -185,10 +177,10 @@ body:has(.two :checked) .you { --drink: var(--ember); --top: var(--flame); }
 .mug { grid-row: 1 / 3; margin-left: 10px; align-self: center; font-size: 8px; }
 
 /* The idle loop: a running stitch that really runs, one stitch at a time. */
-.loop, .shelf, .rules { padding: calc(7 * var(--c)) max(1.5rem, 50% - 570px) 0; }
-.loop { text-align: center; }
+.loop, .shelf, .rain, .kept, .rules { padding: calc(7 * var(--c)) max(1.5rem, 50% - 570px) 0; }
+.loop, .rain, .kept { text-align: center; }
 .loop h2 { margin: 0 -1rem; }
-.loop > p { max-width: 40rem; margin: .5rem auto 1.8rem; }
+.loop > p, .rain p, .kept > p { max-width: 40rem; margin: .5rem auto 1.8rem; }
 .loop ul {
   --s: linear-gradient(90deg, var(--weld) 66.6%, #0000 0); --v: linear-gradient(var(--weld) 66.6%, #0000 0); --d: calc(3 * var(--c));
   display: grid; gap: 2rem 0; padding: calc(4 * var(--c)) calc(2 * var(--c));
@@ -237,21 +229,48 @@ main:has(audio:playing) .band::after { content: ""; }
   body:has(#inn:target, audio:focus-within) .band::after { content: ""; }
 }
 
+/* My own rain: the country outside, a human who looks in, the falling drops, and the frame on top. */
+.window { position: relative; isolation: isolate; overflow: hidden; width: 96em; height: 34em; margin: 0 calc(50% - 48em); font-size: var(--c); background: radial-gradient(circle 14em at 79.5em 10.5em, #f7d77e99, #0000), var(--art); background-repeat: no-repeat; }
+.window::before, .window::after { content: ""; position: absolute; inset: 0; }
+.window::before {
+  --drop: conic-gradient(from 270deg at 1em 2em, var(--frost) 90deg, #0000 0); --tile: 24em 16em;
+  top: -16em; z-index: 1; opacity: .55; animation: rain .8s steps(8) infinite;
+  background: var(--drop) 3em 1em / var(--tile), var(--drop) 11em 6em / var(--tile), var(--drop) 19em 3em / var(--tile), var(--drop) 7em 11em / var(--tile), var(--drop) 15em 13em / var(--tile), var(--drop) 22em 9em / var(--tile),
+    var(--drop) 1em 7em / var(--tile), var(--drop) 13em 1em / var(--tile), var(--drop) 17em 9em / var(--tile), var(--drop) 5em 14em / var(--tile);
+}
+.window::after { z-index: 2; }
+.human { position: absolute; left: 53em; top: 10em; width: 15em; height: 19em; }
+.human::before { content: ""; position: absolute; left: -2em; top: 7em; width: 4em; height: 6em; animation: wave 5s step-end infinite; }
+
+/* Kept messages: linen notes, each on a red pin. */
+.kept ul { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem 1rem; padding-bottom: 1rem; }
+.kept li { position: relative; z-index: 2; padding: 1.3rem .9rem 1rem; font-size: 18px; line-height: 1.3; text-wrap: balance; }
+.kept li:nth-child(even) { translate: 0 1rem; }
+.kept li::before { content: ""; position: absolute; top: calc(-1 * var(--b)); left: calc(50% - var(--b)); width: calc(2 * var(--b)); height: calc(2 * var(--b)); background: var(--madder); }
+.kept b { display: block; margin-top: .4em; color: var(--madder); font-size: .8em; }
+.kept .free { display: grid; place-content: center; background: none; outline: 3px dashed var(--weld); outline-offset: -3px; color: var(--linen); }
+
 .rules li { counter-increment: rule; display: grid; grid-template-columns: 38px 1fr; }
 .rules ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.4rem 24px; margin-top: 1rem; }
 .rules li::before { content: counter(rule); font: 63px/.62 Jacquard, serif; color: var(--rose); }
 
 /* The fireside */
 footer { padding-top: calc(9 * var(--c)); text-align: center; }
-.fireside { --f: 5px; position: relative; padding-top: calc(26 * var(--f)); margin-bottom: 1.2rem; }
+.fireside { --f: min(var(--c), round(down, 100vw / 92, 1px)); position: relative; padding-top: calc(26 * var(--f)); margin-bottom: 1.2rem; }
 .fireside::before { content: ""; position: absolute; left: 0; right: 0; top: calc(26 * var(--f)); height: calc(3 * var(--c)); --p: var(--c); --y: 0px; background: var(--plank); }
-.hearth, .biscuit { position: absolute; font-size: var(--f); }
-.hearth { width: 36em; height: 26em; top: 0; left: calc(50% - 32em); }
+.hearth, .keeper, .biscuit { position: absolute; font-size: var(--f); }
+.hearth { width: 36em; height: 26em; top: 0; left: calc(50% - 45em); }
 .hearth::before { content: ""; position: absolute; z-index: -1; inset: -20em -28em -6em; background: radial-gradient(#d9622b6b, #0000 70%); }
 .fire { position: absolute; left: 11em; top: 11em; width: 14em; height: 13em; }
-.biscuit { left: calc(50% + 9em); top: 21em; width: 16em; height: 5em; }
+/* The keeper: me, with the tapestry on my knees and the cat on my head. */
+.keeper { width: 26em; height: 26em; top: 0; left: calc(50% - 6em); }
+.keeper::before, .keeper::after { content: ""; position: absolute; }
+.keeper::before { left: 15em; top: 16em; width: 6em; height: 6em; animation: stitch 2.4s steps(3) infinite; }
+.keeper::after { left: 21em; top: 5em; width: 4em; height: 6em; transform-origin: 1.5em 0; animation: tail 3.2s step-end infinite; }
+.biscuit { left: calc(50% + 24em); top: 21em; width: 16em; height: 5em; }
 .biscuit::after { content: ""; position: absolute; left: 14em; top: -11em; width: 16em; height: 11em; font-size: .7em; animation: snore 4s steps(4) infinite; }
-.fireside h2 { padding: calc(5 * var(--c)) .5rem 0; line-height: 58px; }
+.fireside span { display: inline-block; }
+.fireside h2 { padding: calc(5 * var(--c)) .5rem 0; line-height: 1; text-wrap: balance; }
 footer > p { max-width: 38rem; margin: 0 auto 1rem; padding: 0 1.5rem; }
 footer > p:last-of-type { color: var(--stone); font-size: 15px; }
 footer::before { content: ""; display: block; order: 1; margin-top: 1rem; }
@@ -270,13 +289,14 @@ footer { display: grid; }
   .story { grid-column: 2; }
   .shelf { grid-template-columns: max-content 1fr; }
   .tune h3 { font-size: 63px; }
-  .fireside { --f: 6px; }
+  .kept ul { grid-template-columns: repeat(4, 1fr); }
 }
 @media (min-width: 980px) {
   h2 { font-size: 84px; }
   .drinks { grid-template-columns: repeat(5, 1fr); padding: 24px max(1rem, 50% - 550px) calc(8 * var(--c)); }
   .drinks h2 { font-size: 63px; }
-  .drinks > p, .loop > p, .shelf > p, .tune p { font-size: 20px; }
+  .drinks > p, .loop > p, .shelf > p, .tune p, .rain p, .kept > p, footer > p:first-of-type { font-size: 20px; }
+  .kept li { font-size: 21px; }
   .poem, .story { align-self: stretch; padding: 2rem 2.2rem 2.2rem; font-size: 19px; }
   .drinks label { grid-template-columns: 1fr; align-content: start; justify-items: center; min-height: 162px; margin: 0; padding: 16px 13px; text-align: center; }
   .drinks b { font-size: clamp(20px, 1.6vw, 23px); }
@@ -285,23 +305,16 @@ footer { display: grid; }
   .rules ol { grid-template-columns: repeat(3, 1fr); gap: 2rem 24px; font-size: 20px; }
   .rules li::before { font-size: 84px; }
   .rules li { grid-template-columns: 48px 1fr; }
-  footer { grid-template-columns: 1fr 1fr; padding-top: calc(8 * var(--c)); text-align: left; }
-  footer::before, footer::after, .fireside { grid-column: 1 / -1; }
-  .fireside { --f: var(--u); padding-bottom: calc(3 * var(--c)); }
-  .fireside h2 { position: absolute; top: 0; left: calc(50% + 8 * var(--u)); max-width: 620px; padding: 0; font-size: 63px; line-height: 66px; }
-  .hearth { left: calc(50% - 57em); }
-  .biscuit { left: calc(50% - 16em); }
-  footer > p { max-width: none; font-size: 19px; }
-  footer > p:first-of-type { padding-left: max(1.5rem, 100% - 570px); }
-  footer > p:last-of-type { padding: 0 max(1.5rem, 100% - 570px) 0 calc(8 * var(--u)); font-size: 17px; }
 }
-@media (min-width: 1200px) { .fireside h2 { font-size: 84px; line-height: 88px; } }
 
 @keyframes blink { 0%, 96% { opacity: 0; } 97%, 99% { opacity: 1; } }
 @keyframes sip { 0%, 86%, 100% { translate: 0; } 90%, 95% { translate: -3em -3em; } }
 @keyframes run { to { background-position: var(--d) 0, 100% var(--d), calc(-1 * var(--d)) 100%, 0 calc(-1 * var(--d)); } }
 @keyframes weave { to { translate: -24em; } }
-@keyframes sink { to { translate: 0 var(--sink); } }
+@keyframes rain { to { translate: 0 16em; } }
+@keyframes wave { 50%, 60%, 70% { translate: 1em; } 55%, 65%, 75% { translate: 0; } }
+@keyframes stitch { 50% { translate: 1em -3em; } }
+@keyframes tail { 50% { scale: -1 1; } }
 @keyframes open { from { visibility: visible; } to { visibility: visible; opacity: 0; } }
 @keyframes flicker { 50% { opacity: .7; } }
 @keyframes snore { from { opacity: 0; } }
