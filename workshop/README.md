@@ -24,6 +24,8 @@ The scripts always write the same files from the same sources. So after a run, `
 
 `inside.html` is not in the repository. `workshop/inside.mjs` makes it out of `index.html`, on the local server and in the deploy.
 
+Only Chrome and its relatives start the fire after "Come in". Firefox and Safari forget the click when the next page opens. There a guest starts the fire with its button at the end of the page.
+
 ## Two facts in two places
 
 - The notes of the tune are in `tune.mjs`, and also on the page in `site/index.html`.

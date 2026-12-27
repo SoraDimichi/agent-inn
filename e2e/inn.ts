@@ -51,9 +51,10 @@ export async function pressPlay(page: Page, sound: Sound) {
   await findPlayer(page, sound).click({ position: { x: isWebKit && sound === Sound.Song ? 54 : 26, y: 15 } });
 }
 
-/** The place of a text, without the empty room around it. */
-export function readTextBox(text: Locator) {
-  return text.evaluate(element => {
+/** The place of a title, without the empty room around it. Before its font arrives it has another size. */
+export async function readTitleBox(title: Locator) {
+  await expect.poll(() => title.evaluate(() => document.fonts.check('1em Jacquard')), { message: 'the font of the title' }).toBe(true);
+  return title.evaluate(element => {
     const range = document.createRange();
     range.selectNodeContents(element);
     const { x, y, width, height } = range.getBoundingClientRect();
