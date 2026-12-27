@@ -1,4 +1,0 @@
-/* The round button of the fire, and its whole player when the keyboard comes. The same look as .sound in style.css. */
-body { margin: 0; }
-audio { display: block; width: 100%; filter: sepia(.5); clip-path: circle(18px at 26px); }
-audio:focus-visible { outline: 3px dashed #dba43a; outline-offset: -3px; clip-path: none; }

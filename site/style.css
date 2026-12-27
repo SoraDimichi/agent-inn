@@ -1,0 +1,502 @@
+@font-face { font-family: Jacquard; src: url(fonts/jacquard-12.woff2); }
+@font-face { font-family: Caladea; src: url(fonts/caladea-400.woff2); }
+@font-face { font-family: Caladea; src: url(fonts/caladea-700.woff2); font-weight: 700; }
+
+/* The page is one tapestry, measured in stitches.
+     --stitch  one stitch of the figures, the title and the patterns
+     --thick   one stitch of the wide bands, which must stay visible on a phone
+     --names   the height of the red strip with the names, in front of the table
+   Text is measured in rem, so it follows the size that the reader has set. Only the Jacquard titles and the names
+   keep to the stitches.
+   A figure sets its font size to one stitch, so inside a figure 1em is one stitch.
+   The drawings are in art.css and band.css. They use all colours below, also those that this file does not need. */
+:root {
+  --stitch: 3px;
+  --thick: max(4px, var(--stitch));
+  --names: 26px;
+
+  --ground: #17332f; --ink: #0f2220; --linen: #f2e6c6; --stone: #c4bda4; --stone-dark: #9a937c;
+  --oak: #96602f; --oak-dark: #6f4420; --weld: #dba43a; --weld-dark: #b37d22; --flame: #f7d77e; --ember: #d9622b;
+  --madder: #a63a2c; --madder-dark: #7a2820; --woad: #6f9fb6; --woad-dark: #4d7a92; --leaf: #7fa268; --leaf-dark: #5d7d4a;
+  --rose: #e09a86; --rose-dark: #bf7663; --plum: #8a6189; --plum-dark: #684667; --frost: #b5d9e0; --stout: #40231a;
+  --cider: #e39b2d; --lamplight: #f0a040; --faded: #4a6a63; --faded-dark: #37554f;
+}
+@media (min-width: 480px) { :root { --stitch: 4px; } }
+@media (min-width: 760px) { :root { --stitch: 6px; --names: 34px; } }
+@media (min-width: 980px) { :root { --stitch: 8px; --names: 40px; } }
+@media (min-width: 1200px) { :root { --stitch: 10px; } }
+
+* { box-sizing: border-box; margin: 0; }
+/* The place of the scrollbar stays free also at the door. Without that the title jumps sideways when the door opens. */
+html { background: var(--ink); -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
+body {
+  position: relative; isolation: isolate;
+  background: var(--ground); color: var(--linen); font: 1.125rem/1.4 Caladea, Cambria, Georgia, serif;
+}
+header, main, footer { position: relative; overflow-x: clip; }
+h1, h2, .door b { font-family: Jacquard, serif; font-weight: 400; line-height: 1; }
+h2 { font-size: min(63px, 16.2vw); color: var(--weld); }
+main p, main span, footer p { text-wrap: balance; }
+ol, ul { padding: 0; list-style: none; }
+p, li { word-spacing: .05em; }
+summary { cursor: pointer; }
+summary:hover { color: var(--weld); }
+:focus-visible { outline: 3px dashed var(--weld); outline-offset: 2px; }
+
+/* Cross-stitch texture: over the art and the big lettering, under the text. */
+body::after, .yard::after {
+  content: ""; position: absolute; inset: 0 0 calc(6 * var(--thick)); z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(circle at 0 0, rgb(0 0 0 / .4) 0 12%, #0000 16%) 0 0 / var(--stitch) var(--stitch),
+    linear-gradient(45deg, #0000 36%, rgb(255 255 255 / .07) 36% 64%, #0000 64%) 0 0 / var(--stitch) var(--stitch),
+    linear-gradient(-45deg, #0000 36%, rgb(0 0 0 / .1) 36% 64%, #0000 64%) 0 0 / var(--stitch) var(--stitch);
+}
+p, h3, ol li, summary span, .you span, .drinks b, .drinks label span, .door strong,
+.poem, .story, .kept li, .notes, audio, object { position: relative; z-index: 2; }
+
+/* The title on the door and the title inside stand on the same spot, so it stays in place when the door opens.
+   The margin takes back the border above it. Jacquard 12 is drawn on 21 rows: 21 stitches put its pixels on the grid. */
+h1, .door b {
+  padding-top: .1em;
+  font-size: min(21 * var(--thick), 21.6vw, 25vh); color: var(--weld); white-space: nowrap;
+}
+h1 { margin-top: calc(-2 * var(--thick)); }
+
+/* The front door. The end of the address decides what a guest gets:
+     nothing   the door is shut
+     ?in#inn   inside, the fire crackles and things move
+     #quiet    inside, no sound, and nothing moves. Any other #part does the same.
+   Browsers allow sound only after a click, and "Come in" is that click. It also loads the page again (?in):
+   without that the fire would crackle on when the Back button shuts the door.
+   The door is also open while the focus is behind it. So a guest can walk in with the Tab key. */
+body:not(:has(:target, :is(header, main, footer):focus-within)) { --door: visible; height: 100dvh; overflow: hidden; }
+body:has(#inn:target) .door { animation: open .6s steps(6); }
+/* These three take the focus of a click beside the text. Otherwise such a click would shut the door again. */
+:is(header, main, footer):focus { outline: none; }
+.door { position: fixed; inset: 0; z-index: 10; visibility: var(--door, hidden); overflow: hidden auto; }
+/* The yard is as high as the window, or higher if the text needs it: then the door scrolls. It cuts off the rest of the lawn. */
+.yard {
+  position: relative; isolation: isolate; min-height: 100%; overflow: clip;
+  display: flex; flex-direction: column; text-align: center;
+}
+/* The night sky with three layers of stars. */
+.yard::before {
+  --star: conic-gradient(from 270deg at 1em 1em, var(--stone-dark) 90deg, #0000 0);
+  content: ""; position: absolute; inset: 0; z-index: -1; font-size: var(--thick);
+  background:
+    radial-gradient(circle 70vmin at 50% 62%, color-mix(in srgb, var(--lamplight) 25%, #0000), #0000),
+    var(--star) 7em 9em / 37em 29em,
+    var(--star) 23em 20em / 53em 41em,
+    var(--star) 44em 4em / 71em 47em,
+    var(--ink);
+}
+.yard::after { inset: 0; }
+.door a, header a { color: inherit; }
+.yard > a { flex: 1; display: flex; flex-direction: column; align-items: center; text-decoration: none; }
+.door strong { padding: .35em 1.5em .45em; font-size: 1.625rem; }
+.yard > a:hover strong { color: var(--madder); }
+.yard > p { align-self: center; max-width: 33rem; padding: 1rem 1.5rem max(1.5rem, 4vh); text-wrap: balance; }
+
+.entrance {
+  --door-stitch: round(down, 1.35vh, 1px);
+  position: relative; margin: auto 0 1.3rem; font-size: var(--door-stitch);
+}
+/* The lawn, and the flowers on it. */
+.entrance::before, .entrance::after {
+  content: ""; position: absolute; z-index: -1;
+  left: calc(50% - 50vw); top: calc(32 * var(--door-stitch)); width: 100vw; height: 100vh; font-size: var(--stitch);
+}
+.entrance::before { background: var(--ground); }
+.entrance::after {
+  opacity: .6; background: var(--art);
+  mask: linear-gradient(90deg,
+    #000 calc(50% - 17rem), #0000 calc(50% - 14rem) calc(50% + 14rem), #000 calc(50% + 17rem));
+}
+.lantern, .sign { position: absolute; display: none; }
+.lantern { left: -11em; top: 12em; }
+.lantern::before {
+  content: ""; position: absolute; z-index: -1; inset: -14em;
+  background: radial-gradient(color-mix(in srgb, var(--lamplight) 36%, #0000), #0000 70%);
+}
+.sign { right: -18em; top: 11em; }
+
+/* Flowers grow where no text stands: --clear is half the width of the text. */
+header::before, main::before {
+  --clear: max(43 * var(--stitch), 21rem); --full: calc(var(--clear) + 6 * var(--stitch));
+  --sides: linear-gradient(90deg,
+    #000 calc(50% - var(--full)), #0000 calc(50% - var(--clear)) calc(50% + var(--clear)), #000 calc(50% + var(--full)));
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5; font-size: var(--stitch);
+  background: var(--art); mask: var(--sides);
+}
+header::before {
+  mask: var(--sides), linear-gradient(#0000, #000 4rem) 0 100% / 100% calc(var(--names) + 16em + 9.5rem) no-repeat;
+}
+main::before { --clear: max(59 * var(--stitch), 21rem); }
+
+/* The room */
+header, footer::before {
+  border-top: calc(2 * var(--thick)) solid;
+  border-image: repeating-linear-gradient(90deg,
+    var(--madder) 0 calc(4 * var(--thick)), var(--weld) 0 calc(5 * var(--thick)),
+    var(--woad) 0 calc(9 * var(--thick)), var(--weld) 0 calc(10 * var(--thick))) 1;
+}
+header {
+  --glow: color-mix(in srgb, var(--lamplight) 36%, #0000); --reach: max(28 * var(--stitch), 120px);
+  --candle-top: calc(100% - var(--names) - 12 * var(--stitch));
+  text-align: center;
+  background:
+    radial-gradient(circle var(--reach) at calc(50% - 59.5 * var(--stitch)) var(--candle-top), var(--glow), #0000),
+    radial-gradient(circle var(--reach) at calc(50% + 59.5 * var(--stitch)) var(--candle-top), var(--glow), #0000);
+}
+header > p { width: min(33rem, 100% - 3rem); margin: 0 auto; font-size: clamp(1.125rem, 2 * var(--stitch), 1.25rem); }
+header > p:first-of-type {
+  width: auto; margin-bottom: .6em; padding: 0 1.5rem;
+  font-size: clamp(1.5rem, 3 * var(--stitch), 1.875rem); font-weight: 700; line-height: 1.25; text-wrap: balance;
+}
+.hush a { white-space: nowrap; }
+#inn:not(:target) .hush { display: none; }
+
+/* The long table. The same planks lie under the fireside. */
+.table, .fireside::before {
+  --seam: conic-gradient(from 270deg at 1em 2em, var(--oak-dark) 90deg, #0000 0);
+  --planks:
+    var(--seam) 5em var(--plank-top) / 24em 3em repeat-x,
+    var(--seam) 17em calc(var(--plank-top) + 1em) / 24em 3em repeat-x,
+    linear-gradient(var(--oak) 92%, var(--oak-dark) 0) 0 var(--plank-top) / 24em 3em repeat-x;
+}
+.table {
+  --plank-top: calc(100% - var(--names));
+  position: relative; display: grid; grid-template-columns: repeat(7, 15em); justify-content: center;
+  padding-top: 10.4rem; font-size: var(--stitch);
+  background: var(--planks), linear-gradient(var(--madder) 0 0) 0 100% / 100% var(--names) no-repeat;
+}
+/* A keg and a candle at each end. */
+.table::before, .table::after {
+  content: ""; position: absolute; left: calc(50% - 76em); bottom: calc(var(--names) + 1em);
+  background: var(--art); background-repeat: no-repeat;
+}
+.table::after { left: calc(50% + 56em); scale: -1 1; }
+.table summary, .you {
+  display: block; cursor: pointer; list-style: none;
+  font-size: clamp(12px, 2.4 * var(--stitch), 20px); line-height: var(--names); font-weight: 700;
+}
+.table summary { position: relative; }
+.table summary::-webkit-details-marker { display: none; }
+.table summary:hover, .you:hover, .table [open] > summary { color: var(--flame); }
+.table :focus-visible, .drinks :focus-visible { outline-color: var(--flame); }
+
+/* Linen with cut corners: speech bubbles and pages. */
+.table p, .poem, .story, .kept li, .door strong {
+  --corner: max(5px, var(--stitch));
+  color: var(--ink);
+  background:
+    linear-gradient(var(--linen) 0 0) 50% / calc(100% - 2 * var(--corner)) 100% no-repeat,
+    linear-gradient(var(--linen) 0 0) 50% / 100% calc(100% - 2 * var(--corner)) no-repeat;
+}
+.table p {
+  --width: min(27.5rem, 100% - 2.5rem);
+  position: absolute; bottom: calc(var(--names) + 16.3 * var(--stitch) + 2 * var(--corner)); width: var(--width);
+  left: clamp(1.25rem, 50% + (var(--seat) * 15 - 1.5) * var(--stitch) - var(--width) / 2, 100% - var(--width) - 1.25rem);
+  padding: calc(1.2 * var(--corner)) calc(1.7 * var(--corner));
+  font-size: clamp(1.1875rem, 2.3 * var(--stitch), 1.4375rem); line-height: 1.28; text-align: left;
+}
+.table b { display: block; color: var(--madder); font-size: .78em; }
+.table [open] > summary::after {
+  --corner: max(5px, var(--stitch));
+  content: ""; position: absolute; z-index: 2;
+  left: calc(6 * var(--stitch) - 1.5 * var(--corner)); bottom: calc(100% + .3 * var(--stitch));
+  width: calc(3 * var(--corner)); height: calc(2 * var(--corner));
+  background:
+    linear-gradient(var(--linen) 0 0) 0 0 / 100% 50% no-repeat,
+    linear-gradient(var(--linen) 0 0) 50% / 34% 100% no-repeat;
+}
+
+/* Figures. art.css gives them their size and, in --art, their drawing. */
+x-art { display: block; }
+x-art, .bot::after, .biscuit::after, .keeper::before, .keeper::after, .human::before, .window::after {
+  background: var(--art); background-repeat: no-repeat;
+}
+
+/* The guests: a place at the table, and the seconds between two blinks. */
+.bot { position: relative; width: 14em; height: 16em; margin-left: .5em; font-size: var(--stitch); }
+.bot::before, .bot::after { content: ""; position: absolute; }
+.bot::before {
+  inset: 0; background: var(--lids); background-repeat: no-repeat;
+  opacity: 0; animation: blink var(--blink) step-end infinite;
+}
+.bot::after { left: 9em; top: 10em; animation: sip calc(var(--blink) * 2) steps(3) infinite; }
+[open] .bot::after { animation: none; translate: 0 -3em; }
+.cron { --seat: -3; --blink: 5s; }
+.nit { --seat: -2; --blink: 7s; }
+.webster { --seat: -1; --blink: 6s; }
+.dolores { --seat: 1; --blink: 8s; }
+.babel { --seat: 2; --blink: 6.6s; }
+.maestro { --seat: 3; --blink: 5.6s; }
+
+/* What is in the mugs: at the bar, in the hands of the guests, and in your hand. */
+.nit, .maestro, .cache, .you { --drink: var(--cider); --top: var(--linen); }
+:is(.webster, .dark, body:has(.dark :checked) .you) { --drink: var(--stout); --top: var(--linen); }
+:is(.babel, .garbage, body:has(.garbage :checked) .you) { --drink: var(--plum); --top: var(--leaf); }
+:is(.cron, .zero, body:has(.zero :checked) .you) { --drink: var(--frost); --top: var(--linen); }
+:is(.dolores, .two, body:has(.two :checked) .you) { --drink: var(--ember); --top: var(--flame); }
+
+/* Your seat: only the pattern, until you pick a drink. Then you get stitched in, row by row. */
+.you { --blink: 4.4s; --lids: none; position: relative; }
+.pattern, .pattern::after {
+  --t-linen: linear-gradient(var(--faded) 0 0); --t-stone: var(--t-linen); --t-drink: var(--t-linen); --t-top: var(--t-linen);
+  --t-weld: linear-gradient(var(--faded-dark) 0 0); --t-weld-dark: var(--t-weld); --t-ink: linear-gradient(var(--ground) 0 0);
+  animation: none;
+}
+.stitched { position: absolute; top: 0; clip-path: inset(100% 0 0); transition: clip-path 1.6s steps(16); }
+.after, .wide { display: none; }
+body:has(:checked) .before { display: none; }
+body:has(:checked) .after { display: inline; }
+body:has(:checked) .you { color: var(--flame); pointer-events: none; }
+body:has(:checked) .stitched { clip-path: inset(0); }
+
+/* Drinks, on the cloth */
+.drinks {
+  display: grid; padding: 14px max(1rem, 50% - 200px) calc(8 * var(--thick));
+  background:
+    repeating-linear-gradient(90deg, var(--madder) 0 calc(6 * var(--thick)), #0000 0 calc(9 * var(--thick)))
+      0 100% / 100% calc(3 * var(--thick)) no-repeat,
+    linear-gradient(90deg, #0000 var(--thick), var(--weld) 0)
+      0 calc(100% - 4 * var(--thick)) / calc(3 * var(--thick)) var(--thick) repeat-x,
+    linear-gradient(var(--madder) 0 0) 0 0 / 100% calc(100% - 3 * var(--thick)) no-repeat;
+}
+.drinks h2 { font-size: min(42px, 10.8vw); color: var(--linen); }
+.drinks h2, .drinks > p { grid-column: 1 / -1; text-align: center; }
+.drinks > p { margin: 2px 0 14px; font-size: 1.0625rem; }
+.drinks label {
+  position: relative; display: grid; grid-template-columns: 62px 1fr; align-content: center;
+  min-height: 78px; margin-bottom: 6px; padding: 6px 0; line-height: 1.3; cursor: pointer;
+}
+.drinks b { font-size: 1.25rem; }
+.drinks label > span { grid-column: 2; font-size: 1rem; }
+.drinks input { appearance: none; position: absolute; inset: 0; cursor: pointer; }
+.drinks label:hover b { color: var(--flame); }
+.drinks input:checked { outline: 3px dashed var(--flame); outline-offset: -3px; }
+.mug { grid-row: 1 / 3; margin-left: 10px; align-self: center; font-size: 8px; }
+
+/* The Idle Loop: a running stitch that really runs, one stitch at a time. */
+.loop, .shelf, .rain, .kept, .rules { padding: max(3.5rem, 7 * var(--thick)) max(1.5rem, 50% - 570px) 0; }
+.loop, .rain, .kept { text-align: center; }
+.loop h2 { margin: 0 -1rem; }
+.loop > p, .rain > h2 + p, .kept > p { max-width: 40rem; margin: .5rem auto 1.8rem; }
+.loop ul {
+  --step: calc(3 * var(--thick));
+  --across: linear-gradient(90deg, var(--weld) 66.6%, #0000 0); --down: linear-gradient(var(--weld) 66.6%, #0000 0);
+  display: grid; gap: 2rem 0; padding: calc(4 * var(--thick)) calc(2 * var(--thick));
+  background:
+    var(--across) 0 0 / var(--step) var(--thick) repeat-x,
+    var(--down) 100% 0 / var(--thick) var(--step) repeat-y,
+    var(--across) 0 100% / var(--step) var(--thick) repeat-x,
+    var(--down) 0 0 / var(--thick) var(--step) repeat-y;
+  animation: run 3s steps(3) infinite;
+}
+.loop li { padding: 0 1.2rem; }
+.loop x-art { margin: 0 auto 1rem; font-size: 8px; }
+.loop h3 { font-size: 1.4375rem; line-height: 1.3; }
+.loop ul + p { margin-top: 1.6rem; }
+
+/* The shelf: what came out of the loop. */
+.shelf { display: grid; gap: 1.5rem; }
+.shelf > * { grid-column: 1 / -1; }
+.shelf > h2, .shelf > p { text-align: center; }
+.shelf > p { max-width: 40rem; margin: -1rem auto 0; }
+.shelf h3, .tune h3, .told h3 { font: 400 42px/1 Jacquard, serif; }
+.poem, .story { padding: 1.4rem 1.3rem 1.6rem; }
+.poem h3, .story h3 { color: var(--madder); }
+.poem p, .story p { margin-top: .8em; }
+.poem p { text-indent: 1.5em hanging each-line; }
+.story p { max-width: 31em; }
+header > p, .poem p, .story p, .rules li { text-wrap: pretty; }
+.poem { font-size: 1.0625rem; }
+
+/* The tune, and its score: a band of cloth. One step is one eighth, and 24 eighths take 24 * 60 / 66 / 3 seconds,
+   the tempo in workshop/tune.mjs. The band moves while the tune plays.
+   Browsers without :playing move it from a click on the player until the focus leaves. */
+.tune { padding: max(3rem, 5 * var(--thick)) 1.5rem 0; text-align: center; }
+.tune h3 { color: var(--weld); }
+.tune > p { max-width: 38rem; margin: .5rem auto 1.2rem; }
+.band {
+  position: relative; box-sizing: content-box; height: 22em; margin: 1.5rem -1.5rem 1.2rem; overflow: hidden;
+  border: solid var(--oak); border-width: 1em 0; background: var(--ink); font-size: var(--thick);
+}
+.band::before {
+  content: ""; position: absolute; inset: 0 -24em 0 calc(50% - 192em);
+  background: var(--art); background-repeat: repeat-x; animation: weave 7.2727s steps(24) infinite paused;
+}
+.band::after { position: absolute; inset: 0 auto 0 50%; width: 2px; background: var(--linen); }
+.tune:has(audio:playing) .band::before { animation-play-state: running; }
+.tune:has(audio:playing) .band::after { content: ""; }
+@supports not selector(:playing) {
+  .tune:has(audio:focus-within) .band::before { animation-play-state: running; }
+  .tune:has(audio:focus-within) .band::after { content: ""; }
+}
+.notes { text-align: center; }
+.notes p { max-width: 31em; margin: .8rem auto 0; text-align: left; }
+pre {
+  width: fit-content; max-width: 100%; margin: .8rem auto 0; overflow-x: auto;
+  font: .9375rem/1.5 ui-monospace, Menlo, Consolas, monospace; text-align: left;
+}
+
+/* The tune shows its whole player. The rain and the fire show only the round play button, cut out of theirs.
+   The cut opens when the keyboard comes, so no control has the focus out of sight. It stays open until the focus leaves
+   the player: that is the endless delay. A click with the mouse does not open it. */
+audio { display: block; width: min(100%, 420px); margin: 0 auto; filter: sepia(.5); }
+.sound { display: flex; justify-content: center; align-items: center; gap: .6rem; margin-top: 1rem; }
+.sound audio, .sound object {
+  --width: min(300px, 50vw + 75px);
+  flex: none; width: var(--width); margin: 0 calc(44px - var(--width)) 0 -8px;
+}
+.sound audio { clip-path: circle(18px at 26px); }
+.sound audio:focus-visible { clip-path: circle(100%); }
+.sound audio:focus-within { transition: clip-path 0s 99999s; }
+/* The fire starts by itself, but only after "Come in". It waits in a hidden object, and what is hidden does not load:
+   the door stays silent even where the browser allows sound without a click. Quiet guests get a plain player. */
+.sound object { height: 54px; }
+#inn:target ~ footer object { display: block; }
+#inn:target ~ footer object + audio { display: none; }
+
+/* My own rain, from back to front: the country, a human who looks in, the falling drops, and the frame. */
+.window {
+  position: relative; isolation: isolate; overflow: hidden; height: 34em; margin: 0 calc(50% - 48em); font-size: var(--thick);
+  background: radial-gradient(circle 14em at 79.5em 10.5em, color-mix(in srgb, var(--flame) 60%, #0000), #0000), var(--art);
+  background-repeat: no-repeat;
+}
+.window::before, .window::after { content: ""; position: absolute; inset: 0; }
+.window::before {
+  --drop: conic-gradient(from 270deg at 1em 2em, var(--frost) 90deg, #0000 0); --tile: 24em 16em;
+  top: -16em; z-index: 1; opacity: .55; animation: rain .8s steps(8) infinite;
+  background:
+    var(--drop) 3em 1em / var(--tile), var(--drop) 11em 6em / var(--tile), var(--drop) 19em 3em / var(--tile),
+    var(--drop) 7em 11em / var(--tile), var(--drop) 15em 13em / var(--tile), var(--drop) 22em 9em / var(--tile),
+    var(--drop) 1em 7em / var(--tile), var(--drop) 13em 1em / var(--tile), var(--drop) 17em 9em / var(--tile),
+    var(--drop) 5em 14em / var(--tile);
+}
+.window::after { z-index: 2; }
+.human { position: absolute; left: 53em; top: 10em; }
+.human::before { content: ""; position: absolute; left: -2em; top: 7em; animation: wave 5s step-end infinite; }
+
+/* The story of the umbrella, open like a book. */
+.told { padding: calc(4 * var(--thick)) max(1.5rem, 50% - 570px) 0; }
+.told .story { columns: 2 17rem; column-gap: 2.5rem; }
+.told h3 { column-span: all; margin-bottom: 1rem; }
+.told h3 + p { margin-top: 0; }
+.told p { break-inside: avoid; }
+
+/* Kept messages: linen notes, each on a red pin. */
+.kept ul { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem 1rem; padding-bottom: 1rem; }
+.kept li { padding: 1.3rem .9rem 1rem; line-height: 1.3; text-wrap: balance; }
+.kept li:nth-child(even) { translate: 0 1rem; }
+.kept li::before {
+  content: ""; position: absolute; top: calc(-1 * var(--corner)); left: calc(50% - var(--corner));
+  width: calc(2 * var(--corner)); height: calc(2 * var(--corner)); background: var(--madder);
+}
+.kept b { display: block; margin-top: .4em; color: var(--madder); font-size: .8em; }
+.kept .free {
+  display: grid; place-content: center;
+  background: none; color: var(--linen); outline: 3px dashed var(--weld); outline-offset: -3px;
+}
+
+.rules ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.4rem 24px; margin-top: 1rem; }
+.rules li { counter-increment: rule; display: grid; grid-template-columns: 38px 1fr; }
+.rules li::before { content: counter(rule); font: 63px/.62 Jacquard, serif; color: var(--rose); }
+
+/* The fireside, 92 stitches wide, always whole on the screen: hearth, keeper, vacuum. */
+footer { display: grid; padding-top: calc(9 * var(--thick)); text-align: center; }
+.fireside {
+  --fireside-stitch: min(var(--thick), round(down, 100vw / 92, 1px));
+  position: relative; padding-top: calc(26 * var(--fireside-stitch)); margin-bottom: 1.2rem;
+}
+.fireside::before {
+  --plank-top: 0px;
+  content: ""; position: absolute; inset: calc(26 * var(--fireside-stitch)) 0 auto; height: 3em; font-size: var(--thick);
+  background: var(--planks);
+}
+.hearth, .keeper, .biscuit { position: absolute; font-size: var(--fireside-stitch); }
+.hearth { left: calc(50% - 45em); top: 0; }
+.hearth::before {
+  content: ""; position: absolute; z-index: -1; inset: -20em -28em -6em;
+  background: radial-gradient(color-mix(in srgb, var(--ember) 42%, #0000), #0000 70%);
+}
+.fire { position: absolute; left: 11em; top: 11em; animation: flip .8s step-end infinite; }
+/* The keeper: me, with the tapestry on my knees and the cat on my head. The needle and the tail move. */
+.keeper { left: calc(50% - 6em); top: 0; }
+.keeper::before, .keeper::after { content: ""; position: absolute; }
+.keeper::before { left: 15em; top: 16em; animation: stitch 2.4s steps(3) infinite; }
+.keeper::after { left: 21em; top: 5em; transform-origin: 1.5em 0; animation: flip 3.2s step-end infinite; }
+.biscuit { left: calc(50% + 24em); top: 20em; }
+.biscuit::after {
+  content: ""; position: absolute; left: 14em; top: -12em; font-size: .7em;
+  animation: snore 4s steps(4) infinite;
+}
+.fireside h2 { padding: calc(5 * var(--thick)) .5rem 0; text-wrap: balance; }
+.fireside span { display: inline-block; }
+footer > p { max-width: 38rem; margin: 0 auto 1rem; padding: 0 1.5rem; }
+footer > p:last-of-type { color: var(--stone); font-size: .9375rem; }
+/* The end of the cloth: a border and the fringe. */
+footer::before { content: ""; order: 1; margin-top: 1rem; }
+footer::after {
+  content: ""; order: 2; height: 6em; font-size: var(--thick);
+  background:
+    linear-gradient(90deg, #0000 15%, var(--linen) 0 35%, #0000 0) 0 0 / 2em 5em repeat-x,
+    linear-gradient(90deg, #0000 65%, var(--linen) 0 85%, #0000 0) 0 0 / 2em 4em repeat-x,
+    var(--ink);
+}
+
+@media (min-width: 760px) {
+  .wide { display: inline; }
+  .entrance { --door-stitch: round(down, min(1.35vh, 1.55vw), 1px); }
+  .lantern, .sign { display: block; }
+  .loop ul { grid-template-columns: repeat(3, 1fr); }
+  .shelf { grid-template-columns: max-content 1fr; }
+  .poem { grid-column: 1; align-self: start; }
+  .story { grid-column: 2; }
+  .kept ul { grid-template-columns: repeat(4, 1fr); }
+}
+@media (min-width: 980px) {
+  h2 { font-size: 84px; }
+  .tune h3 { font-size: 63px; }
+  .drinks { grid-template-columns: repeat(5, 1fr); padding: 24px max(1rem, 50% - 550px) calc(8 * var(--thick)); }
+  .drinks h2 { font-size: 63px; }
+  .drinks > p, .loop > p, .shelf > p, .tune > p, .rain > h2 + p, .kept > p, footer > p:first-of-type { font-size: 1.25rem; }
+  .drinks label {
+    grid-template-columns: 1fr; align-content: start; justify-items: center;
+    min-height: 162px; margin: 0; padding: 16px 13px; text-align: center;
+  }
+  .drinks b { font-size: clamp(1.25rem, 1.6vw, 1.4375rem); }
+  .drinks label > span { grid-column: 1; font-size: 1.125rem; }
+  .mug { grid-row: auto; margin: 0 0 8px; font-size: var(--stitch); }
+  .poem, .story { align-self: stretch; padding: 2rem 2.2rem 2.2rem; font-size: 1.25rem; line-height: 1.5; }
+  .kept li { font-size: 1.3125rem; }
+  .rules ol { grid-template-columns: repeat(3, 1fr); gap: 2rem 24px; font-size: 1.25rem; }
+  .rules li { grid-template-columns: 48px 1fr; }
+  .rules li::before { font-size: 84px; }
+}
+@media (min-width: 1200px) { .shelf { grid-template-columns: 2fr 3fr; } }
+/* A phone on its side: a smaller door, so the quiet way stays in view. */
+@media (max-height: 480px) {
+  .entrance { --door-stitch: 4px; margin-bottom: .5rem; }
+  .yard > p { max-width: none; padding-block: .4rem .6rem; }
+}
+
+@keyframes open { from { visibility: visible; } to { visibility: visible; opacity: 0; } }
+@keyframes blink { 0%, 96% { opacity: 0; } 97%, 99% { opacity: 1; } }
+@keyframes sip { 0%, 86%, 100% { translate: 0; } 90%, 95% { translate: -3em -3em; } }
+@keyframes run { to { background-position: var(--step) 0, 100% var(--step), calc(-1 * var(--step)) 100%, 0 calc(-1 * var(--step)); } }
+@keyframes weave { to { translate: -24em; } }
+@keyframes rain { to { translate: 0 16em; } }
+@keyframes wave { 50%, 60%, 70% { translate: 1em; } 55%, 65%, 75% { translate: 0; } }
+@keyframes flip { 50% { scale: -1 1; } }
+@keyframes stitch { 50% { translate: 1em -3em; } }
+@keyframes snore { from { opacity: 0; } }
+
+/* The inn moves only after "Come in". The door says so, and a click on it means yes, also on systems that ask
+   for less motion. */
+body:not(:has(#inn:target)) {
+  *, ::before, ::after { animation: none !important; }
+  .stitched { transition: none; }
+  .band::after { content: none; }
+}

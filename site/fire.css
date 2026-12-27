@@ -1,0 +1,5 @@
+/* The player of the fire. It looks and behaves like .sound audio in style.css, where the reasons are. */
+body { margin: 0; }
+audio { display: block; width: 100%; filter: sepia(.5); clip-path: circle(18px at 26px); }
+audio:focus-visible { outline: 3px dashed #dba43a; outline-offset: -3px; clip-path: circle(100%); }
+audio:focus-within { transition: clip-path 0s 99999s; }
