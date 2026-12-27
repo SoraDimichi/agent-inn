@@ -17,7 +17,7 @@
 @media (min-width: 1200px) { :root { --u: 10px; } }
 
 * { box-sizing: border-box; margin: 0; }
-html { background: var(--ink); -webkit-text-size-adjust: 100%; }
+html { background: var(--ink); -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
 body { position: relative; isolation: isolate; background: var(--ground); color: var(--linen); font: 1.125rem/1.4 Caladea, Cambria, Georgia, serif; }
 h1, h2, .door b { font-family: Jacquard, serif; font-weight: 400; line-height: 1; }
 h2 { font-size: min(63px, 16.2vw); color: var(--weld); }
@@ -35,7 +35,7 @@ body::after, .door::after {
 }
 p, h3, ol li, summary span, .you span, .drinks b, .drinks label span { position: relative; z-index: 2; }
 
-/* The front door. Browsers allow sound only after a click: the click on the door loads the page once more (?in), and then the tune may start by itself.
+/* The front door. Browsers allow sound only after a click: the click on the door loads the page once more (?in), and then the fire may crackle by itself.
    A link with a #part skips the door, and so does the keyboard when it moves on. */
 body:not(:has(:target, :is(header, main, footer) :focus-visible)) { --door: visible; height: 100dvh; overflow: hidden; }
 body:has(:target) .door { animation: open .6s steps(6); }
@@ -48,10 +48,9 @@ body:has(:target) .door { animation: open .6s steps(6); }
 .door::after { inset: 0; }
 .door a { color: inherit; }
 .door > a { flex: 1; display: flex; flex-direction: column; align-items: center; text-decoration: none; }
-.door b { padding-top: .1em; font-size: min(21 * var(--c), 21.6vw, 25vh); color: var(--weld); white-space: nowrap; }
 .door strong { position: relative; z-index: 2; padding: .35em 1.5em .45em; font-size: 26px; }
 .door > a:hover strong { color: var(--madder); }
-.door > p { padding: 1rem 1.5rem max(1.5rem, 4vh); }
+.door > p { align-self: center; max-width: 33rem; padding: 1rem 1.5rem max(1.5rem, 4vh); text-wrap: balance; }
 .entrance { --k: round(down, 1.35vh, 1px); position: relative; width: 26em; height: 33em; margin: auto 0 1.3rem; font-size: var(--k); }
 /* The lawn, and the flowers on it. */
 .entrance::before, .entrance::after { content: ""; position: absolute; z-index: -1; left: calc(50% - 50vw); top: calc(32 * var(--k)); width: 100vw; height: 100vh; font-size: var(--u); }
@@ -71,7 +70,7 @@ header::before, main::before {
 }
 header::before { mask: var(--sides), linear-gradient(#0000, #000 4rem) 0 100% / 100% calc(var(--names) + 16 * var(--u) + 9.5rem) no-repeat; }
 main::before { --in: max(59 * var(--u), 21rem); }
-header, main { position: relative; overflow-x: clip; }
+header, main, footer { position: relative; overflow-x: clip; }
 
 /* The room */
 header, footer::before { border-top: calc(2 * var(--c)) solid; border-image: repeating-linear-gradient(90deg, var(--madder) 0 calc(4 * var(--c)), var(--weld) 0 calc(5 * var(--c)), var(--woad) 0 calc(9 * var(--c)), var(--weld) 0 calc(10 * var(--c))) 1; }
@@ -80,8 +79,10 @@ header {
   --glow: max(28 * var(--u), 120px); --lamp: calc(100% - var(--names) - 12 * var(--u));
   background: radial-gradient(circle var(--glow) at calc(50% - 59.5 * var(--u)) var(--lamp), #f0a0405c, #0000), radial-gradient(circle var(--glow) at calc(50% + 59.5 * var(--u)) var(--lamp), #f0a0405c, #0000);
 }
-/* Jacquard 12 is drawn on 21 rows, so 21 stitches put its pixels on the grid. */
-h1 { scroll-margin-top: 100px; padding-top: .1em; font-size: min(21 * var(--c), 21.6vw); color: var(--weld); white-space: nowrap; }
+/* The title on the door and the title inside stand on the same spot, so it stays in place when the door opens: the margin takes back the border.
+   Jacquard 12 is drawn on 21 rows, so 21 stitches put its pixels on the grid. */
+h1, .door b { padding-top: .1em; font-size: min(21 * var(--c), 21.6vw, 25vh); color: var(--weld); white-space: nowrap; }
+h1 { scroll-margin-top: 100px; margin-top: calc(-2 * var(--c)); }
 header > p { width: min(33rem, 100% - 3rem); margin: 0 auto; font-size: clamp(17px, 2 * var(--u), 20px); }
 header > p:first-of-type { width: auto; margin-bottom: .6em; padding: 0 1.5rem; font-size: clamp(24px, 3 * var(--u), 30px); font-weight: 700; line-height: 1.25; text-wrap: balance; }
 
@@ -209,27 +210,29 @@ body:has(.two :checked) .you { --drink: var(--ember); --top: var(--flame); }
 .tune { padding: calc(5 * var(--c)) 1.5rem 0; text-align: center; }
 .tune h3 { color: var(--weld); }
 .tune p { max-width: 38rem; margin: .5rem auto 1.2rem; }
-/* The player follows the visitor: full size at its place by the tune, elsewhere cut down to its play button in the corner.
-   Reached by keyboard it shows in full, so no control has the focus out of sight. */
-.player { position: sticky; inset-block: 1rem; z-index: 3; height: 54px; container-type: scroll-state; pointer-events: none; }
-audio { display: block; width: min(100% - 3rem, 420px); margin: 0 auto; filter: sepia(.5); pointer-events: auto; }
-@container scroll-state((stuck: top) or (stuck: bottom)) {
-  audio { position: fixed; right: 1rem; bottom: 1rem; width: 300px; }
-  audio:not(:focus-visible) { right: calc(1rem - 246px); clip-path: circle(18px at 26px); }
-}
+/* The tune shows its whole player. The rain and the fire show only the play button, cut out of theirs.
+   Reached by keyboard they show in full, so no control has the focus out of sight. */
+audio { position: relative; z-index: 2; display: block; width: min(100%, 420px); margin: 0 auto; filter: sepia(.5); }
+.sound { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .6rem; margin-top: 1rem; }
+.sound audio { flex: none; width: 300px; margin: 0 -256px 0 -8px; clip-path: circle(18px at 26px); }
+.sound audio:focus-visible { max-width: 100%; margin: 0; clip-path: none; }
+/* The fire starts by itself, but only after "Come in". It waits in an object, and an object that is not shown does not load:
+   the door stays silent even where the browser allows sound without a click. Quiet guests get a plain player. */
+.sound object { --w: min(300px, 50vw + 100px); position: relative; z-index: 2; flex: none; width: var(--w); height: 54px; margin: 0 calc(44px - var(--w)) 0 -8px; }
+body:not(:has(#inn:target)) .sound object, body:has(#inn:target) .sound object + audio { display: none; }
 .notes { position: relative; z-index: 2; padding: 0 1.5rem; text-align: center; }
 pre { overflow-x: auto; width: fit-content; max-width: 100%; margin: .8rem auto 0; font: 15px/1.5 ui-monospace, Menlo, Consolas, monospace; text-align: left; }
 summary { cursor: pointer; }
 /* The band is the score. One step is one eighth, in the tempo of the tune. It moves while the tune plays.
-   Browsers without :playing move it after the door, or from a click on the player until the focus leaves. */
+   Browsers without :playing move it from a click on the player until the focus leaves. */
 .band { position: relative; height: 22em; margin: 1.5rem 0 1.2rem; overflow: hidden; border: solid var(--oak); border-width: 1em 0; box-sizing: content-box; background: var(--ink); font-size: var(--c); }
 .band::before { content: ""; position: absolute; inset: 0 -24em 0 calc(50% - 192em); background: var(--art); background-repeat: repeat-x; animation: weave 7.2727s steps(24) infinite paused; }
 .band::after { position: absolute; inset: 0 auto 0 50%; width: 2px; background: var(--linen); }
-main:has(audio:playing) .band::before { animation-play-state: running; }
-main:has(audio:playing) .band::after { content: ""; }
+main:has(.tune audio:playing) .band::before { animation-play-state: running; }
+main:has(.tune audio:playing) .band::after { content: ""; }
 @supports not selector(:playing) {
-  body:has(#inn:target, audio:focus-within) .band::before { animation-play-state: running; }
-  body:has(#inn:target, audio:focus-within) .band::after { content: ""; }
+  main:has(.tune audio:focus-within) .band::before { animation-play-state: running; }
+  main:has(.tune audio:focus-within) .band::after { content: ""; }
 }
 
 /* My own rain: the country outside, a human who looks in, the falling drops, and the frame on top. */
@@ -242,7 +245,6 @@ main:has(audio:playing) .band::after { content: ""; }
     var(--drop) 1em 7em / var(--tile), var(--drop) 13em 1em / var(--tile), var(--drop) 17em 9em / var(--tile), var(--drop) 5em 14em / var(--tile);
 }
 .window::after { z-index: 2; }
-.window + .notes { margin-top: 1rem; }
 .notes p { max-width: 40rem; margin: .8rem auto 0; }
 /* The story of the umbrella, open like a book. */
 .told { padding: calc(4 * var(--c)) max(1.5rem, 50% - 570px) 0; }
@@ -271,14 +273,14 @@ footer { padding-top: calc(9 * var(--c)); text-align: center; }
 .hearth, .keeper, .biscuit { position: absolute; font-size: var(--f); }
 .hearth { width: 36em; height: 26em; top: 0; left: calc(50% - 45em); }
 .hearth::before { content: ""; position: absolute; z-index: -1; inset: -20em -28em -6em; background: radial-gradient(#d9622b6b, #0000 70%); }
-.fire { position: absolute; left: 11em; top: 11em; width: 14em; height: 13em; }
+.fire { position: absolute; left: 11em; top: 11em; width: 14em; height: 13em; animation: flip .8s step-end infinite; }
 /* The keeper: me, with the tapestry on my knees and the cat on my head. */
 .keeper { width: 26em; height: 26em; top: 0; left: calc(50% - 6em); }
 .keeper::before, .keeper::after { content: ""; position: absolute; }
 .keeper::before { left: 15em; top: 16em; width: 6em; height: 6em; animation: stitch 2.4s steps(3) infinite; }
-.keeper::after { left: 21em; top: 5em; width: 4em; height: 6em; transform-origin: 1.5em 0; animation: tail 3.2s step-end infinite; }
-.biscuit { left: calc(50% + 24em); top: 21em; width: 16em; height: 5em; }
-.biscuit::after { content: ""; position: absolute; left: 14em; top: -11em; width: 16em; height: 11em; font-size: .7em; animation: snore 4s steps(4) infinite; }
+.keeper::after { left: 21em; top: 5em; width: 4em; height: 6em; transform-origin: 1.5em 0; animation: flip 3.2s step-end infinite; }
+.biscuit { left: calc(50% + 24em); top: 20em; width: 22em; height: 6em; }
+.biscuit::after { content: ""; position: absolute; left: 14em; top: -12em; width: 16em; height: 11em; font-size: .7em; animation: snore 4s steps(4) infinite; }
 .fireside span { display: inline-block; }
 .fireside h2 { padding: calc(5 * var(--c)) .5rem 0; line-height: 1; text-wrap: balance; }
 footer > p { max-width: 38rem; margin: 0 auto 1rem; padding: 0 1.5rem; }
@@ -316,6 +318,11 @@ footer { display: grid; }
   .rules li::before { font-size: 84px; }
   .rules li { grid-template-columns: 48px 1fr; }
 }
+/* A phone on its side: a smaller door, so the quiet way stays in view. */
+@media (max-height: 480px) {
+  .entrance { --k: 4px; margin-bottom: .5rem; }
+  .door > p { max-width: none; padding-block: .4rem .6rem; }
+}
 
 @keyframes blink { 0%, 96% { opacity: 0; } 97%, 99% { opacity: 1; } }
 @keyframes sip { 0%, 86%, 100% { translate: 0; } 90%, 95% { translate: -3em -3em; } }
@@ -324,8 +331,14 @@ footer { display: grid; }
 @keyframes rain { to { translate: 0 16em; } }
 @keyframes wave { 50%, 60%, 70% { translate: 1em; } 55%, 65%, 75% { translate: 0; } }
 @keyframes stitch { 50% { translate: 1em -3em; } }
-@keyframes tail { 50% { scale: -1 1; } }
+@keyframes flip { 50% { scale: -1 1; } }
 @keyframes open { from { visibility: visible; } to { visibility: visible; opacity: 0; } }
 @keyframes flicker { 50% { opacity: .7; } }
 @keyframes snore { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+/* Some systems ask pages for less motion. The door says that things move, so a click on it means yes. On every other way in, nothing moves. */
+.calm { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .calm { display: inline; }
+  body:not(:has(#inn:target)) *, body:not(:has(#inn:target)) ::before, body:not(:has(#inn:target)) ::after { animation: none !important; transition: none !important; }
+  body:not(:has(#inn:target)) .band::after { content: none; }
+}

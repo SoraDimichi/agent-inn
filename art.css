@@ -121,9 +121,11 @@
     var(--t-oak-dark) 0 11em/14em 1em, var(--t-oak-dark) 1em 11em/12em 2em;
 }
 .biscuit {
-  --art: var(--t-stone-dark) 14em 2em/1em 1em, var(--t-stone-dark) 15em 3em/1em 1em, var(--t-stone-dark) 12em 1em/1em 1em, var(--t-stone-dark) 2em 4em/12em 1em,
-    var(--t-weld) 6em 0/3em 1em, var(--t-ink) 1em 4em/14em 1em, var(--t-ink) 4em 2em/3em 1em, var(--t-ink) 9em 2em/3em 1em, var(--t-stone) 0 3em/16em 1em,
-    var(--t-stone) 1em 2em/14em 2em, var(--t-stone) 3em 1em/10em 3em;
+  --art: var(--t-leaf) 8em 3em/2em 1em, var(--t-stone) 17em 5em/1em 1em, var(--t-stone) 21em 5em/1em 1em, var(--t-stone) 0 3em/1em 1em,
+    var(--t-stone) 19em 4em/1em 2em, var(--t-stone) 6em 0/4em 1em, var(--t-stone-dark) 20em 5em/2em 1em, var(--t-stone-dark) 17em 2em/1em 1em,
+    var(--t-stone-dark) 10em 0/2em 1em, var(--t-stone-dark) 15em 3em/3em 1em, var(--t-stone-dark) 3em 5em/12em 1em, var(--t-ink) 6em 1em/6em 1em,
+    var(--t-ink) 1em 4em/16em 1em, var(--t-linen) 2em 5em/13em 1em, var(--t-linen) 0 5em/1em 1em, var(--t-linen) 0 2em/18em 2em,
+    var(--t-linen) 2em 1em/14em 3em;
 }
 .biscuit::after {
   --art: var(--t-linen) 7em 5em/1em 1em, var(--t-linen) 6em 6em/1em 1em, var(--t-linen) 12em 3em/1em 1em, var(--t-linen) 2em 8em/1em 1em,
