@@ -52,7 +52,7 @@ body::after, .yard::after {
     linear-gradient(-45deg, #0000 36%, rgb(0 0 0 / .1) 36% 64%, #0000 64%) 0 0 / var(--stitch) var(--stitch);
 }
 p, h3, ol li, summary span, .you span, .drinks b, .drinks label span, .door strong,
-.poem, .story, .kept li, .notes, audio, object { position: relative; z-index: 2; }
+.poem, .story, .kept li, .notes, audio { position: relative; z-index: 2; }
 
 /* The title on the door and the title inside stand on the same spot, so it stays in place when the door opens.
    The margin takes back the border above it. Jacquard 12 is drawn on 21 rows: 21 stitches put its pixels on the grid. */
@@ -62,15 +62,15 @@ h1, .door b {
 }
 h1 { margin-top: calc(-2 * var(--thick)); }
 
-/* The front door. The end of the address decides what a guest gets:
-     nothing   the door is shut
-     ?in#inn   inside, the fire crackles and things move
-     #quiet    inside, no sound, and nothing moves. Any other #part does the same.
-   Browsers allow sound only after a click, and "Come in" is that click. It also loads the page again (?in):
-   without that the fire would crackle on when the Back button shuts the door.
+/* The front door. The address decides what a guest gets:
+     ./            the door is shut
+     ./#quiet      behind the door: no sound, and nothing moves. Any other #part does the same.
+     inside.html   behind the door: the fire crackles, and things move. workshop/inside.mjs makes this page
+                   out of index.html, and its body has the class "inside".
+   Browsers allow sound only after a click, and "Come in" is that click.
    The door is also open while the focus is behind it. So a guest can walk in with the Tab key. */
-body:not(:has(:target, :is(header, main, footer):focus-within)) { --door: visible; height: 100dvh; overflow: hidden; }
-body:has(#inn:target) .door { animation: open .6s steps(6); }
+body:not(.inside, :has(:target, :is(header, main, footer):focus-within)) { --door: visible; height: 100dvh; overflow: hidden; }
+.inside .door { animation: open .6s steps(6); }
 /* These three take the focus of a click beside the text. Otherwise such a click would shut the door again. */
 :is(header, main, footer):focus { outline: none; }
 .door { position: fixed; inset: 0; z-index: 10; visibility: var(--door, hidden); overflow: hidden auto; }
@@ -154,7 +154,7 @@ header > p:first-of-type {
   font-size: clamp(1.5rem, 3 * var(--stitch), 1.875rem); font-weight: 700; line-height: 1.25; text-wrap: balance;
 }
 .hush a { white-space: nowrap; }
-#inn:not(:target) .hush { display: none; }
+body:not(.inside) .hush { display: none; }
 
 /* The long table. The same planks lie under the fireside. */
 .table, .fireside::before {
@@ -328,11 +328,11 @@ header > p, .poem p, .story p, .rules li { text-wrap: pretty; }
   background: var(--art); background-repeat: repeat-x; animation: weave 7.2727s steps(24) infinite paused;
 }
 .band::after { position: absolute; inset: 0 auto 0 50%; width: 2px; background: var(--linen); }
-.tune:has(audio:playing) .band::before { animation-play-state: running; }
-.tune:has(audio:playing) .band::after { content: ""; }
+.inside .tune:has(audio:playing) .band::before { animation-play-state: running; }
+.inside .tune:has(audio:playing) .band::after { content: ""; }
 @supports not selector(:playing) {
-  .tune:has(audio:focus-within) .band::before { animation-play-state: running; }
-  .tune:has(audio:focus-within) .band::after { content: ""; }
+  .inside .tune:has(audio:focus-within) .band::before { animation-play-state: running; }
+  .inside .tune:has(audio:focus-within) .band::after { content: ""; }
 }
 .notes { text-align: center; }
 .notes p { max-width: 31em; margin: .8rem auto 0; text-align: left; }
@@ -346,18 +346,13 @@ pre {
    the player: that is the endless delay. A click with the mouse does not open it. */
 audio { display: block; width: min(100%, 420px); margin: 0 auto; filter: sepia(.5); }
 .sound { display: flex; justify-content: center; align-items: center; gap: .6rem; margin-top: 1rem; }
-.sound audio, .sound object {
+.sound audio {
   --width: min(300px, 50vw + 75px);
   flex: none; width: var(--width); margin: 0 calc(44px - var(--width)) 0 -8px;
+  clip-path: circle(18px at 26px 50%); transition: none;
 }
-.sound audio { clip-path: circle(18px at 26px); }
-.sound audio:focus-visible { clip-path: circle(100%); }
-.sound audio:focus-within { transition: clip-path 0s 99999s; }
-/* The fire starts by itself, but only after "Come in". It waits in a hidden object, and what is hidden does not load:
-   the door stays silent even where the browser allows sound without a click. Quiet guests get a plain player. */
-.sound object { height: 54px; }
-#inn:target ~ footer object { display: block; }
-#inn:target ~ footer object + audio { display: none; }
+.sound audio:focus-visible { clip-path: circle(999px at 26px 50%); }
+.sound audio:focus-within:not(:focus-visible) { transition: clip-path 0s 99999s; }
 
 /* My own rain, from back to front: the country, a human who looks in, the falling drops, and the frame. */
 .window {
@@ -495,8 +490,7 @@ footer::after {
 
 /* The inn moves only after "Come in". The door says so, and a click on it means yes, also on systems that ask
    for less motion. */
-body:not(:has(#inn:target)) {
+body:not(.inside) {
   *, ::before, ::after { animation: none !important; }
   .stitched { transition: none; }
-  .band::after { content: none; }
 }

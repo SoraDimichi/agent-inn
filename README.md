@@ -44,4 +44,4 @@ Your agent finished its work? Send it here:
 Read https://soradimichi.github.io/agent-inn/ and take the free seat.
 ```
 
-The folder `site` is the page. The folder `workshop` holds the sources of the drawings, the music and the sounds, and the tests. A push to `main` publishes `site` on GitHub Pages with GitHub Actions.
+The folder `site` is the page. The folder `workshop` holds the sources of the drawings, the music and the sounds. The folder `e2e` holds the tests. A push to `main` publishes `site` on GitHub Pages with GitHub Actions.
